@@ -140,7 +140,8 @@ body:has(#write:not([hidden]))>header{flex:none;width:100%;padding-block:10px 8p
 #thumbs{height:var(--h);grid-template-columns:1fr;grid-auto-rows:minmax(0,1fr);gap:6px;margin:0}#thumbs button{aspect-ratio:auto;height:100%;min-height:0}
 #write>.sheet{grid-area:s;display:flex;flex-direction:column;padding:10px 16px}#write .sheet>*{flex:none}
 #write #text{flex:1 1 0;min-height:0;margin:0;line-height:1.8;field-sizing:fixed}
-#titleBox,#authorBox{display:flex;align-items:center;gap:10px;margin-bottom:4px}:is(#titleBox,#authorBox) label{flex:none}#title,#author{font-size:18px;padding-block:4px}
+#titleBox,#authorBox{display:flex;align-items:center;gap:10px;margin-bottom:4px}:is(#titleBox,#authorBox) label{flex:none}#title,#author{font-size:18px;padding-block:4px;flex:1}
+.none{flex:none;min-height:40px;padding:4px 14px;background:var(--line);font-size:15px}.none[aria-pressed=true]{background:var(--ink);color:var(--bg)}.need label{color:var(--go)}.need input{border-color:var(--go)!important}body.typing .none{display:none}
 #hint{margin:2px 0 4px;line-height:1.5}#msg{margin-top:6px;line-height:1.5}#write .foot{padding:0;border:0;flex-wrap:nowrap;white-space:nowrap}#pageNo{overflow:hidden;text-overflow:ellipsis}#write .foot :is(span,button){flex-shrink:0}.foot .bare{margin:0 -8px 0 0;padding-inline:8px}#write .turn{margin-top:4px}
 .bar{grid-area:b;margin:0;flex-wrap:nowrap;gap:6px;font-size:15px}.bar button{padding-inline:11px;white-space:nowrap}#draw{flex:1 1 auto}.bar fieldset label{padding-inline:10px;white-space:nowrap}
 @media(max-width:389px){#draw svg{display:none}.bar button{padding-inline:9px}}
@@ -176,8 +177,8 @@ body.typing #reader.editing.tall #rPics{height:auto;padding-left:10px}body.typin
 </style>
 <section id="pics" aria-label="お題の絵"><div id="stage"></div><div id="thumbs"></div></section>
 <section class="sheet" aria-label="お話を書く">
- <div id="titleBox" hidden><label for="title">題名</label><input id="title" placeholder="お話に題名をつけよう" maxlength="80" autocomplete="off"></div>
- <div id="authorBox" hidden><label for="author">作者</label><input id="author" placeholder="書いた人の名前" maxlength="40" autocomplete="off"></div>
+ <div id="titleBox"><label for="title">題名</label><input id="title" placeholder="お話に題名をつけよう" maxlength="80" autocomplete="off"><button id="noTitle" class="none" aria-label="題名なしにする" aria-pressed="false">なし</button></div>
+ <div id="authorBox"><label for="author">作者</label><input id="author" placeholder="書いた人の名前" maxlength="40" autocomplete="off"><button id="noAuthor" class="none" aria-label="作者なしにする" aria-pressed="false">なし</button></div>
  <div class="foot"><label for="text" id="pageNo"></label><span id="len"></span><button id="hintBtn" class="bare"><svg class="i" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.500c1 1 1 1.500 1 2.500h6c0-1 0-1.500 1-2.500A6 6 0 0 0 12 3z"/></svg>ヒント</button></div>
  <textarea id="text" placeholder="だれが、どこで、なにをしているかな？"></textarea>
  <p id="hint" hidden></p>
@@ -347,7 +348,7 @@ const $=i=>document.getElementById(i), KEY='ekara-draft', LOCAL='ekara-stories';
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}};
 const HINTS=['このあと、どうなると思う？', '絵と絵のあいだに、なにがあったのかな？', 'いま、なんて言っているかな？', '主人公に名前をつけてみよう。', 'どんな音が聞こえる？', 'うれしい？ こわい？ どんな気持ちかな。', '絵のそとに、だれかかくれているかも。', 'どうして、そこへ行くことにしたんだろう？', 'おともだちは、心の中でなにを考えている？', 'さいごの絵のつぎの日は、なにをする？', '「むかしむかし、あるところに」ではじめてみよう。', 'いちばんびっくりしたのは、どの絵のとき？', 'どんなにおいがする？', 'もし自分がここにいたら、なにをする？', 'さいごの絵から、さかさまに考えてみよう。'];
 const urls={}; // 自分で足した絵の id → 表示用のURL
-let S={cards:[],n:4,title:'',texts:[],page:0,set:'',prev:null,edit:null,duo:null,solo:null,held:null,talk:null,peek:false,seen:"",view:"title"}, stories=[], open=null, rPage=0, rPart=0, rText='', lastHint='', loaded=false;
+let S={cards:[],n:4,title:'',texts:[],page:0,set:'',nt:0,na:0,prev:null,edit:null,duo:null,solo:null,held:null,talk:null,peek:false,seen:"",view:"title"}, stories=[], open=null, rPage=0, rPart=0, rText='', lastHint='', loaded=false;
 // お題は「1組＝同じ主人公のひとつのお話」。絵は img/組の名前＋1〜4.webp、並びはお話の順。
 // 組を足すときは、絵4枚を置いてここに1行。名前は保存した物語とつながるので変えない
 const SETS={bear:['赤いたまごを見つけた、くまの子と青い小鳥','たまごをかかえて橋をわたる、くまの子','雨の中、大きな葉っぱをかさにして、ひびの入ったたまごを守るくまの子','虹の下、われたからの中でよろこぶくまの子と小鳥'],
@@ -386,7 +387,7 @@ function nextSet(){
 }
 const ok=c=>Array.isArray(c)&&c.length>0&&c.length<5&&c.every(x=>x&&typeof x==='object');
 const pics=c=>c.map(draw1).join('');
-const keep=()=>ls.set(KEY,{cards:S.cards,n:S.n,set:S.set,title:S.title,author:S.author,texts:S.texts,page:S.page,prev:S.prev,duo:S.duo,solo:S.solo,held:S.held});
+const keep=()=>ls.set(KEY,{cards:S.cards,n:S.n,set:S.set,title:S.title,nt:S.nt,na:S.na,author:S.author,texts:S.texts,page:S.page,prev:S.prev,duo:S.duo,solo:S.solo,held:S.held});
 const joined=t=>t.map(x=>x.trim()).filter(Boolean).join('\n\n'), written=()=>S.texts.some(x=>x&&x.trim());
 const CHECK='<svg class="ok" viewBox="0 0 24 24" aria-label="書いた"><path d="M5 12l5 5 9-10"/></svg>';
 // 左右になぞってめくる
@@ -395,13 +396,22 @@ const say=(el,t)=>{el.textContent=t;el.hidden=!t};
 
 /* ---- 書く：絵1枚につき、お話をひとつ（S.texts は S.cards と同じ並び） ---- */
 const marks=()=>{[...$('thumbs').children].forEach((b,i)=>{b.querySelector('.ok')?.remove();if(S.texts[i]?.trim())b.insertAdjacentHTML('beforeend',CHECK)});
-  $('len').textContent=[...(S.texts[S.page]||'').replace(/\s/g,'')].length+'文字';$('save').disabled=!written();$('save').textContent=S.duo?'書きおわった':'本棚にしまう';$('soloBar').hidden=!!S.duo;$('duoBar').hidden=!S.duo;$('authorBox').hidden=!!S.duo||S.page!==S.cards.length-1;$('duoDraw').hidden=!(S.duo&&S.duo.turn===0&&!written())};
+  $('len').textContent=[...(S.texts[S.page]||'').replace(/\s/g,'')].length+'文字';$('save').disabled=!written();$('save').textContent=S.duo?'書きおわった':'本棚にしまう';$('soloBar').hidden=!!S.duo;$('duoBar').hidden=!S.duo;$('authorBox').hidden=!!S.duo;$('duoDraw').hidden=!(S.duo&&S.duo.turn===0&&!written())};
+function meta(){ // 「なし」のあいだも、書いてあった文字は S に取っておき、もう一度押すと戻る
+  for(const [id,no,b,v] of [['title',S.nt,'noTitle',S.title],['author',S.na,'noAuthor',S.author]]){const e=$(id);e.value=no?'':v||'';e.placeholder=no?'なし':id==='title'?'お話に題名をつけよう':'書いた人の名前';$(b).setAttribute('aria-pressed',!!no);e.parentNode.classList.remove('need')}
+}
+// しまう前に、題名と作者が「書いてある」か「なし」になっているかを見る
+function lacking(){
+  const a=[];if(!S.nt&&!S.title.trim())a.push(['titleBox','題名']);if(!S.duo&&!S.na&&!String(S.author||'').trim())a.push(['authorBox','作者']);
+  for(const [id] of a)$(id).classList.add('need');
+  if(a.length)say($('msg'),a.map(x=>x[1]).join('と')+'を書くか、「なし」を押してください。');return a.length>0;
+}
 function show(i){ // i 枚目を開く
   $('pics').classList.toggle('tall',tall(S.cards[0]));const last=S.cards.length-1;S.page=Math.max(0,Math.min(i,last));
   $('stage').innerHTML=draw1(S.cards[S.page]);
   [...$('thumbs').children].forEach((b,k)=>k===S.page?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
-  $('pageNo').textContent=S.duo?`${who(S.duo.turn)}の番・${S.page+1}枚目`:`${S.page+1}枚目のお話`;$('text').value=S.texts[S.page]||'';$('title').value=S.title;
-  $('prev').disabled=S.page===0;$('next').hidden=S.page===last;$('save').hidden=$('titleBox').hidden=$('authorBox').hidden=S.page!==last;$('author').value=S.author||'';
+  $('pageNo').textContent=S.duo?`${who(S.duo.turn)}の番・${S.page+1}枚目`:`${S.page+1}枚目のお話`;$('text').value=S.texts[S.page]||'';meta();
+  $('prev').disabled=S.page===0;$('next').hidden=S.page===last;$('save').hidden=S.page!==last;
   say($('hint'),'');marks();keep();
 }
 function cards(){
@@ -411,8 +421,8 @@ function cards(){
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 // お題を変える。同じ絵が残るときは、その絵に書いたお話も残す
 function change(set,next){
-  const was=S.cards,t=S.texts;S.prev=written()?{cards:was,texts:t,title:S.title,set:S.set,n:S.n,page:S.page}:null;
-  S.texts=next.map(c=>t[was.findIndex(o=>same(o,c))]||'');if(set!==S.set)S.title='';
+  const was=S.cards,t=S.texts;S.prev=written()?{cards:was,texts:t,title:S.title,nt:S.nt,set:S.set,n:S.n,page:S.page}:null;
+  S.texts=next.map(c=>t[was.findIndex(o=>same(o,c))]||'');if(set!==S.set){S.title='';S.nt=0}
   S.set=set;S.cards=next;S.page=0;cards();say($('msg'),'');
 }
 $('draw').onclick=$('duoDraw').onclick=()=>{const id=nextSet();S.seen='';change(id,take(id,S.n));enter()};
@@ -425,8 +435,9 @@ $('counts').onclick=()=>{const n=S.n=S.n===4?3:4; // 押すたびに3枚と4枚�
 const turn=d=>{const to=S.page+d;if(to<0||to>=S.cards.length)return;show(to)};
 $('thumbs').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)};
 $('prev').onclick=()=>turn(-1);$('next').onclick=()=>turn(1);swipe($('stage'),turn);
-$('title').oninput=e=>{S.title=e.target.value;keep()};
-$('author').oninput=e=>{S.author=e.target.value;ls.set('ekara-author',S.author);keep()}; // 作者名は次のお話にも引きつぐ
+$('title').oninput=e=>{S.title=e.target.value;S.nt=0;$('noTitle').setAttribute('aria-pressed',false);$('titleBox').classList.remove('need');say($('msg'),'');keep()};
+$('noTitle').onclick=()=>{S.nt=S.nt?0:1;meta();say($('msg'),'');keep()};$('noAuthor').onclick=()=>{S.na=S.na?0:1;meta();say($('msg'),'');keep()};
+$('author').oninput=e=>{S.author=e.target.value;S.na=0;$('noAuthor').setAttribute('aria-pressed',false);$('authorBox').classList.remove('need');say($('msg'),'');ls.set('ekara-author',S.author);keep()}; // 作者名は次のお話にも引きつぐ
 $('text').oninput=e=>{S.texts[S.page]=e.target.value;marks();keep();say($('msg'),'')};
 $('hintBtn').onclick=()=>{let h;do h=HINTS[Math.random()*HINTS.length|0];while(h===lastHint);lastHint=h;say($('hint'),h)};
 
@@ -473,15 +484,15 @@ const boot=(async()=>{
 const limit=(p,ms=15000)=>Promise.race([p,new Promise((_,n)=>setTimeout(n,ms,'timeout'))]);
 
 $('save').onclick=async()=>{
-  if(!written())return;
+  if(!written()||lacking())return;
   if(S.duo)return duoDone();
   const texts=S.cards.map((_,i)=>(S.texts[i]||'').trim());
-  const b=$('save'),s={id:'s'+Date.now().toString(36)+(Math.random()*1e6|0).toString(36),title:S.title.trim(),author:String(S.author||'').trim(),text:joined(texts),texts,cards:S.cards,at:Date.now(),ed:0};
+  const b=$('save'),s={id:'s'+Date.now().toString(36)+(Math.random()*1e6|0).toString(36),title:S.nt?'':S.title.trim(),author:S.na?'':String(S.author||'').trim(),text:joined(texts),texts,cards:S.cards,at:Date.now(),ed:0};
   b.disabled=true;b.textContent='しまっています';
   try{
     await limit(boot);await limit(store.put(s));
     if(!stories.some(x=>x.id===s.id)){stories=[s,...stories];shelf()}
-    S.title='';S.texts=[];S.page=0;S.prev=null;S.set=nextSet();S.cards=take(S.set,S.n);cards();
+    S.title='';S.nt=S.na=0;S.texts=[];S.page=0;S.prev=null;S.set=nextSet();S.cards=take(S.set,S.n);cards();
     navigator.storage?.persist?.().catch(()=>{});say($('msg'),'');go('shelf');read(s);
   }catch{say($('msg'),'保存できませんでした。文章はここに残っているので、少し待ってもう一度押してください。')}
   marks();
@@ -492,7 +503,7 @@ $('save').onclick=async()=>{
    S.solo=ひとりで書きかけていたもの。ふたりが終わったら戻す。
    本棚には、書いた人ごとに1冊ずつ入れ、同じ pair の2冊をひと組として見せる */
 const who=k=>S.duo.names[k];
-const grab=()=>({cards:S.cards,set:S.set,title:S.title,texts:S.texts,page:S.page,prev:S.prev});
+const grab=()=>({cards:S.cards,set:S.set,title:S.title,nt:S.nt,texts:S.texts,page:S.page,prev:S.prev});
 // S.held=とちゅうで置いてある「ふたり」。タイトルからひとりで書くほうへ移ったとき、ここに取っておく
 // 書く前に、まず全部の絵を見る。お題ごと（ふたりのときは人ごと）に1回で、書きかけがあれば出さない
 const seenKey=()=>S.set+(S.duo?S.duo.pair+S.duo.turn:'');
@@ -523,12 +534,12 @@ $('duoGo').onclick=()=>{
   if(duoAt===1){let b=raw||'2人目';if(b===who(0))b+='（2）';S.duo.names[1]=b;S.duo.wait=false;$('duo').close();show(0);enter();return}
   const names=[raw||'1人目','2人目'];
   if(written()||S.title.trim()){S.solo=grab();S.set=nextSet();S.cards=take(S.set,S.n)} // 書きかけは取っておき、別のお題ではじめる
-  Object.assign(S,{title:'',texts:S.cards.map(()=>''),page:0,prev:null,duo:{names,turn:0,first:null,wait:false,pair:'p'+Date.now().toString(36)+(Math.random()*1e6|0).toString(36)}});
+  Object.assign(S,{title:'',nt:0,texts:S.cards.map(()=>''),page:0,prev:null,duo:{names,turn:0,first:null,wait:false,pair:'p'+Date.now().toString(36)+(Math.random()*1e6|0).toString(36)}});
   $('duo').close();cards();say($('msg'),'');enter();
 };
 function duoEnd(){
   S.duo=null;const o=S.solo;S.solo=null;
-  if(o)Object.assign(S,o);else{S.set=nextSet();Object.assign(S,{cards:take(S.set,S.n),title:'',texts:[],page:0,prev:null})}
+  if(o)Object.assign(S,o);else{S.set=nextSet();Object.assign(S,{cards:take(S.set,S.n),title:'',nt:0,texts:[],page:0,prev:null})}
   cards();
 }
 let quitT;$('duoQuit').onclick=()=>{const b=$('duoQuit');clearTimeout(quitT);if(b.dataset.sure){delete b.dataset.sure;b.textContent='ふたりをやめる';say($('msg'),'');duoEnd();return go('title')}
@@ -537,8 +548,8 @@ function pass(t,p,b,f){$('passT').textContent=t;$('passP').textContent=p;$('pass
 $('pass').oncancel=e=>e.preventDefault();
 const handOver=()=>pass('もう1人に渡してね',`${who(0)}のお話は、書きおわるまで見えません。`,'うけとった',()=>duoStep(1));
 async function duoDone(){
-  const d=S.duo,mineNow={title:S.title.trim(),texts:S.cards.map((_,i)=>(S.texts[i]||'').trim())};
-  if(d.turn===0){d.first=mineNow;d.turn=1;d.wait=true;S.title='';S.texts=S.cards.map(()=>'');S.page=0;cards();say($('msg'),'');handOver();return}
+  const d=S.duo,mineNow={title:S.nt?'':S.title.trim(),texts:S.cards.map((_,i)=>(S.texts[i]||'').trim())};
+  if(d.turn===0){d.first=mineNow;d.turn=1;d.wait=true;S.title='';S.nt=0;S.texts=S.cards.map(()=>'');S.page=0;cards();say($('msg'),'');handOver();return}
   const at=Date.now(),b=$('save'),two=[d.first,mineNow].map((x,k)=>({id:d.pair+k,title:x.title,text:joined(x.texts),texts:x.texts,cards:S.cards,at:at-k,ed:0,author:d.names[k],pair:d.pair,seat:k}));
   b.disabled=true;b.textContent='しまっています';
   try{
@@ -859,7 +870,7 @@ function start(d){
   const v=d&&ok(d.cards)?d:ls.get(KEY),use=v&&ok(v.cards)&&(v.text||v.set); // 書きかけがあれば、その絵のまま続ける
   if(use)S={...S,...v};else{S.set=nextSet();S.cards=take(S.set,S.n)}
   if(!S.texts?.length&&S.text)S.texts=[String(S.text)];delete S.text; // 前の版の書きかけは1枚目に入れる
-  S.title=String(S.title||'');S.author=String(S.author??ls.get('ekara-author')??'');S.texts=S.cards.map((_,i)=>String(S.texts?.[i]||''));S.page=+S.page||0;if(![3,4].includes(S.n))S.n=4;
+  S.nt=S.nt?1:0;S.na=S.na?1:0;S.title=String(S.title||'');S.author=String(S.author??ls.get('ekara-author')??'');S.texts=S.cards.map((_,i)=>String(S.texts?.[i]||''));S.page=+S.page||0;if(![3,4].includes(S.n))S.n=4;
   if(S.cards.length<3&&!written()&&!S.duo){S.set=nextSet();S.cards=take(S.set,S.n);S.texts=S.cards.map(()=>'');S.page=0} // 1〜2枚をえらべた版の、まだ書いていないお題
  
   if(!S.duo||!Array.isArray(S.duo.names))S.duo=null;
