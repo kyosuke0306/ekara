@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>絵からはじまる物語</title>
+<meta name="description" content="4枚の絵を見て、お話を作って遊ぼう。即興で話しても、書いてもいい。">
+<meta property="og:type" content="website"><meta property="og:title" content="絵からはじまる物語"><meta property="og:description" content="4枚の絵を見て、お話を作って遊ぼう。即興で話しても、書いてもいい。">
+<meta property="og:url" content="https://kyosuke0306.github.io/ekara/"><meta property="og:image" content="https://kyosuke0306.github.io/ekara/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.webmanifest">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd54a,#2a2145);--ink:light-dark(#272040,#f6f0ff);--sheet:light-dark(#fff,#3a3059);--soft:light-dark(#6a6080,#c3b8dc);--line:light-dark(#e4dfee,#554879);--go:light-dark(#d63a2b,#ff8d78);--goink:light-dark(#fff,#2a1420)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.7 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip}
+main,header{max-width:1180px;margin:auto;padding-inline:16px}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:22px;padding:8px 18px;background:var(--sheet);font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button.go{background:var(--go);color:var(--goink)}
+button.bare{background:none;padding-inline:10px}
+button:disabled{opacity:.45;cursor:default}
+button>svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+h1,h2{line-height:1.2;margin:0;font-weight:900}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding-block:14px 10px}
+#home{margin-left:-10px;white-space:nowrap}
+nav{display:flex;gap:4px}
+nav button[aria-current=page]{background:var(--ink);color:var(--bg)}
+nav button:not([aria-current]){background:none}
+</style>
+<main id="title_" hidden>
+<style>
+/* タイトル画面：題名と大きなボタンを、画面のまんなかに置く。絵はうしろ一面に敷く */
+body:has(:is(#title_,#talk):not([hidden])){height:100dvh;overflow:hidden}
+#title_{position:relative;max-width:none;height:100dvh;padding:0 16px;overflow:hidden;color:#17294d;background:#a9dbf5;display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,2.6dvh,26px)}
+#title_>picture{position:absolute;inset:0;pointer-events:none}#title_>picture img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+#title_ h1{position:relative;text-align:center;font-size:clamp(30px,9.6vw,60px);line-height:1.15;white-space:nowrap;text-shadow:0 0 5px #e6f6ff,0 0 10px #e6f6ff,0 0 20px #e6f6ff,0 0 30px #e6f6ff}
+#modes{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:600px;margin-inline:auto}
+#modes button{flex-direction:column;gap:7px;min-height:clamp(118px,19.5dvh,168px);border-radius:26px;background:#fff;color:#17294d;padding:10px 6px;line-height:1.35;font-size:clamp(18px,5.2vw,23px);font-weight:900;box-shadow:0 4px 0 rgb(23 41 77/.3)}
+#modes button:active{transform:translateY(3px);box-shadow:0 1px 0 rgb(23 41 77/.3)}
+#modes svg.i{width:42px;height:42px;color:#c9301f}
+#modes small{display:block;font-size:13px;font-weight:500;color:#4a5876}
+@media(min-aspect-ratio:6/5) and (min-width:560px){
+ #title_>picture img{object-position:50% 70%}#title_ h1{font-size:min(60px,7vw)}
+ #modes{grid-template-columns:repeat(4,1fr);max-width:960px}#modes button{font-size:19px}
+}
+</style>
+<picture><source media="(min-aspect-ratio:6/5) and (min-width:560px)" srcset="img/title_h.webp"><img class="hero" src="img/title_v.webp" alt="花の丘に集まった、お題のなかまたち"></picture>
+<h1>絵からはじまる物語</h1>
+<div id="modes">
+ <button id="soloBtn"><svg class="i" viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19zM13 7l4 4"/></svg><span>ひとりで書く<small id="soloNote"></small></span></button>
+ <button id="duoBtn"><svg class="i" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.5"/><circle cx="17" cy="9.500" r="2.800"/><path d="M2 20c0-4 2.500-6 6-6s6 2 6 6M16.500 15c3.200 0 5.500 1.600 5.500 5"/></svg><span>ふたりで書く<small id="duoNote"></small></span></button>
+ <button id="talkBtn"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11h-9l-5 4v-4H4zM8.500 10.500h.01M12 10.500h.01M15.500 10.500h.01"/></svg><span>即興で話す<small>絵だけ。書かない</small></span></button>
+ <button id="shelfBtn"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h4v16H4zM8 4h4v16H8zM13 5l4-1 4 15-4 1z"/></svg><span>本棚<small id="shelfNote"></small></span></button>
+</div>
+</main>
+
+<main id="talk" hidden>
+<style>
+#talk{max-width:none;height:100dvh;padding:0}
+#look,#live{height:100%;display:flex;flex-direction:column}
+#look{padding:clamp(12px,3dvh,32px) 14px clamp(14px,3dvh,30px);gap:12px}
+#look .top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}#look h2{font-size:clamp(20px,5.8vw,32px);white-space:nowrap}
+#counts{flex:none;font-size:15px;padding-inline:13px;gap:5px}#counts svg.i{width:18px;height:18px}#look :is(#lookPics,#lookPics+*){transform:translateY(calc(var(--up,0px)*-1.7))}#lookPics{pointer-events:none}#lookPics figure{cursor:zoom-in;pointer-events:auto}
+.fitbox{flex:1;min-height:0;display:grid;place-content:end center;gap:10px;position:relative}
+/* 絵とボタンをひとまとめにして、あいた高さの半分（--up）だけ持ち上げ、まんなかに寄せる */
+.fitbox,.fitbox+*{transform:translateY(calc(var(--up,0px)*-1))}
+.fitbox figure{margin:0;position:relative;border-radius:16px;overflow:hidden;animation:deal .3s both}
+#lookPics i{position:absolute;left:7px;top:7px;min-width:28px;height:28px;border-radius:14px;background:#fff;color:#272040;font:700 16px/28px "Zen Maru Gothic",sans-serif;text-align:center}
+.acts2{display:flex;gap:8px;width:100%;max-width:560px;margin-inline:auto}
+.acts2 button{flex:1;min-height:54px;border-radius:27px;font-size:17px;padding-inline:8px;white-space:nowrap}.acts2 button.go{flex:1.5}.acts2 button.ic{flex:0 0 54px;padding:0}
+/* 本番：絵だけ。ことばは出さない */
+#live{position:relative;overflow:hidden;background:#222;padding:12px 10px clamp(14px,3dvh,30px);gap:10px}
+#liveBack{position:absolute;inset:-10%}#liveBack :is(img,svg){position:absolute;inset:0;object-fit:fill;filter:blur(34px)}
+/* 上に点と閉じるがあるぶん絵が下に見えるので、あいた高さの85%まで持ち上げる（--up は半分の高さ） */
+#livePic{cursor:pointer;touch-action:pinch-zoom;transform:translateY(calc(var(--up,0px)*-1.7))}#livePic figure{border-radius:20px;box-shadow:0 6px 28px rgb(0 0 0/.28)}
+/* 本番の下にはボタンを置かない。画面の左右を押してめくる。上に、何枚目かの点と小さな閉じるだけ */
+#live{cursor:pointer;-webkit-tap-highlight-color:transparent}
+#live .acts2{order:-1;z-index:1;flex:none;position:relative;transform:none;max-width:none;height:44px;align-items:center;justify-content:center}
+#live #liveX{position:absolute;right:0;top:0;min-height:44px;width:44px;background:rgb(20 12 40/.45);color:#fff}
+#live :is(#livePrev,#liveNext){position:absolute;width:1px;height:1px;min-height:0;padding:0;overflow:hidden;clip-path:inset(50%)}
+#zoom{inset:0;margin:0;width:100%;max-width:none;height:100dvh;max-height:none;border-radius:0;background:rgb(20 12 40/.9);padding:10px;overflow:hidden;cursor:zoom-out}
+#zoom[open]{display:flex;flex-direction:column;justify-content:center;gap:14px}#zoom .fitbox{flex:1}#zoom button{flex:none;align-self:center;min-height:54px;border-radius:27px;padding-inline:40px;font-size:17px;background:#fff;color:#272040}
+#dots{flex:none;display:flex;gap:7px;padding:8px 10px;border-radius:15px;background:rgb(20 12 40/.55)}#dots b{width:10px;height:10px;border-radius:5px;background:rgb(255 255 255/.45)}#dots b.on{background:#fff}
+</style>
+<section id="look"><div class="top"><h2 id="lookT"></h2><button id="counts"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h15l-4-4M20 15H5l4 4"/></svg><span id="countN"></span></button></div><div id="lookPics" class="fitbox"></div>
+ <div class="acts2"><button id="lookX" class="ic" aria-label="タイトルへ"><svg class="i" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg></button><button id="lookNew">別のお題</button><button id="lookGo" class="go"></button></div></section>
+<section id="live" hidden aria-label="本番"><div id="liveBack" aria-hidden="true"></div><div id="livePic" class="fitbox"></div>
+ <div class="acts2"><button id="liveX" class="ic" aria-label="やめる"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button id="livePrev" aria-label="前の絵"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span id="dots" role="img"></span><button id="liveNext" class="go"></button></div></section>
+</main>
+
+<header hidden><button id="home" class="bare"><svg class="i" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg>タイトルへ</button>
+<nav aria-label="画面"><button id="navWrite" aria-current="page">書く</button><button id="navShelf">本棚<span id="count"></span></button></nav></header>
+
+<main id="write" hidden>
+<style>
+#write{padding-bottom:40px}
+svg[role=img],img{display:block;width:100%;height:100%;object-fit:cover}
+@keyframes deal{from{transform:translateY(14px) rotate(-1.5deg);opacity:0}}
+#stage{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:var(--sheet);touch-action:pan-y}
+#stage>*{animation:deal .3s both}
+#thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+#thumbs button{position:relative;padding:0;border-radius:10px;overflow:hidden;aspect-ratio:4/3;width:100%;opacity:.72}
+#thumbs button[aria-current]{opacity:1;box-shadow:0 0 0 3px var(--go)}
+#thumbs i{position:absolute;left:4px;top:4px;min-width:24px;height:24px;border-radius:12px;background:#fff;color:#272040;font:700 14px/24px "Zen Maru Gothic",sans-serif;text-align:center}
+#thumbs svg.ok{position:absolute;right:4px;bottom:4px;width:24px;height:24px;border-radius:50%;background:#1f8a5b;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;padding:4px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-block:12px}
+.bar .go{flex:1 1 150px}
+fieldset{border:0;margin:0;padding:0;display:flex;background:var(--sheet);border-radius:22px}
+fieldset label{position:relative;min-height:44px;padding:0 15px;display:grid;place-items:center;font-weight:700;border-radius:22px;cursor:pointer}
+fieldset input{position:absolute;opacity:0;inset:0}
+fieldset label:has(:checked){background:var(--ink);color:var(--bg)}
+fieldset label:has(:focus-visible){outline:3px solid var(--go);outline-offset:2px}
+.sheet{background:var(--sheet);border-radius:18px;padding:14px 18px 14px}
+.sheet input,.sheet textarea{display:block;width:100%;border:0;background:none;padding:8px 0;border-radius:4px}.sheet textarea{margin-top:6px;outline-offset:3px}.sheet :is(input,textarea):focus-visible{outline-width:2px}
+.sheet input{font-size:21px;font-weight:700;border-bottom:2px solid var(--line);border-radius:0}
+.sheet textarea{min-height:128px;resize:none;line-height:2;field-sizing:content}
+::placeholder{color:var(--soft);opacity:1}
+.foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;border-top:2px solid var(--line);padding-top:10px}
+.foot span{color:var(--soft);flex:1 1 auto;font-size:14px}
+.foot .bare{margin-left:-10px}
+#hint{margin:0 0 8px;font-weight:700;color:var(--go)}
+#msg{margin:10px 0 0;font-weight:700}
+.sheet label{display:block;font-weight:700;font-size:15px;color:var(--soft)}
+.turn{display:flex;gap:8px;margin-top:10px}.turn button{flex:1;background:var(--line)}.turn button.go{background:var(--go)}
+#write>.sheet{margin-top:12px}
+/* 書く画面は、スクロールなしで1画面に収める。絵の高さ --h を決め、残りを文章の欄にする */
+#thumbs:not(:has(:nth-child(3))){grid-template-rows:repeat(4,minmax(0,1fr))}#thumbs:has(>:only-child){display:none}#pics:has(#thumbs>:only-child){grid-template-columns:auto}
+body:has(#write:not([hidden])){height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+body:has(#write:not([hidden]))>header{flex:none;width:100%;padding-block:10px 8px;flex-wrap:nowrap}nav button{white-space:nowrap}@media(max-width:559px){header{gap:4px}nav{gap:0}nav button{padding-inline:13px}}
+#write{flex:1;min-height:0;width:100%;display:grid;grid-template:"p" auto "s" minmax(0,1fr) "b" auto/minmax(0,1fr);gap:8px;padding-bottom:max(14px,2.5dvh)}
+#pics{grid-area:p;--h:min((100vw - 104px)*.75,36dvh,max(24dvh,100dvh - 430px));display:grid;grid-template-columns:auto 64px;gap:8px;justify-content:center}
+#pics.tall{--h:min((100vw - 104px)*1.333,38dvh,max(24dvh,100dvh - 430px))}
+#stage{height:var(--h);aspect-ratio:4/3}#pics.tall #stage{aspect-ratio:3/4}
+#thumbs{height:var(--h);grid-template-columns:1fr;grid-auto-rows:minmax(0,1fr);gap:6px;margin:0}#thumbs button{aspect-ratio:auto;height:100%;min-height:0}
+#write>.sheet{grid-area:s;display:flex;flex-direction:column;padding:10px 16px}#write .sheet>*{flex:none}
+#write #text{flex:1 1 0;min-height:0;margin:0;line-height:1.8;field-sizing:fixed}
+#titleBox,#authorBox{display:flex;align-items:center;gap:10px;margin-bottom:4px}:is(#titleBox,#authorBox) label{flex:none}#title,#author{font-size:18px;padding-block:4px}
+#hint{margin:2px 0 4px;line-height:1.5}#msg{margin-top:6px;line-height:1.5}#write .foot{padding:0;border:0;flex-wrap:nowrap;white-space:nowrap}#pageNo{overflow:hidden;text-overflow:ellipsis}#write .foot :is(span,button){flex-shrink:0}.foot .bare{margin:0 -8px 0 0;padding-inline:8px}#write .turn{margin-top:4px}
+.bar{grid-area:b;margin:0;flex-wrap:nowrap;gap:6px;font-size:15px}.bar button{padding-inline:11px;white-space:nowrap}#draw{flex:1 1 auto}.bar fieldset label{padding-inline:10px;white-space:nowrap}
+@media(max-width:389px){#draw svg{display:none}.bar button{padding-inline:9px}}
+@media(max-width:559px){.bar:has(#undo:not([hidden])) :is(#draw svg,#duoBtn span){display:none}}
+#duoBar{justify-content:space-between}
+@media(max-height:470px) and (max-width:559px){body:has(#write:not([hidden]))>header,.bar{display:none!important}#write{padding-top:8px}#pics,#pics.tall{--h:24dvh}}
+@media(min-aspect-ratio:6/5) and (min-width:560px){
+ #write{grid-template:"p s" auto "b s" minmax(0,1fr)/minmax(364px,auto) minmax(0,1fr);gap:10px 20px}.bar{align-self:start}
+ #pics{--h:min(100dvh - 150px,min(45vw,530px)*.75)}#pics.tall{--h:min(100dvh - 150px,min(40vw,470px)*1.333)}
+}
+</style>
+<style>
+/* 文字を打っているあいだ（スマホ）：キーボードの上に残る高さ --vis の中に、絵と文章を両方おさめる。縦型の絵は左右、横型の絵は上下に並べる */
+#typed{display:none}
+body.typing>header,body.typing .bar,body.typing #thumbs,body.typing #write :is(.foot,#hint,#msg,#save){display:none!important}
+body.typing #write:not([hidden]){position:fixed;inset:var(--top,0) 0 auto;height:var(--vis);padding:8px 10px;gap:8px;grid-template:"p" auto "t" minmax(0,1fr) "n" auto/minmax(0,1fr)}
+body.typing #write:has(.tall){grid-template:"p t" minmax(0,1fr) "n n" auto/auto minmax(0,1fr)}
+body.typing #pics{display:block;--h:min((var(--vis) - 76px)*.6,(100vw - 20px)*.75)}body.typing #pics.tall{--h:min(var(--vis) - 76px,62vw)}
+body.typing #stage{margin-inline:auto}
+body.typing #write>.sheet{display:contents}
+body.typing #write #text{grid-area:t;height:100%;background:var(--sheet);border-radius:14px;padding:6px 12px;line-height:1.65}
+body.typing #write .turn{grid-area:n;margin:0}body.typing #typed{display:inline-flex;background:var(--ink);color:var(--bg)}body.typing .turn #prev{background:var(--sheet)}
+body.typing.meta #text,body.typing:not(.meta) :is(#titleBox,#authorBox){display:none!important}
+body.typing.meta #write{grid-template:"p p" auto "t u" auto "n n" auto/1fr 1fr;align-content:start}
+body.typing.meta #write:has(.tall){grid-template:"p t" auto "p u" auto "n n" auto/auto minmax(0,1fr);align-content:start}
+body.typing.meta :is(#titleBox,#authorBox){grid-area:t;display:block;margin:0;background:var(--sheet);border-radius:14px;padding:6px 12px}body.typing.meta #authorBox{grid-area:u}
+body.typing #reader.editing{top:var(--top,0);height:var(--vis);padding-block:8px}
+body.typing #reader.editing #rNav{display:none}body.typing #reader.editing .acts{padding:6px 12px}body.typing #reader.editing #rEdit{padding-block:4px}
+body.typing #reader.editing[open]:not(.cover){grid-template:"p" auto "b" minmax(0,1fr) "m" auto "a" auto/minmax(0,1fr)}
+body.typing #reader.editing #rPics :is(svg,img){height:calc((var(--vis) - 90px)*.55);max-height:none;aspect-ratio:auto;object-fit:contain}
+body.typing #reader.editing.tall[open]:not(.cover){grid-template:"p b" minmax(0,1fr) "m m" auto "a a" auto/auto minmax(0,1fr)}
+body.typing #reader.editing.tall #rPics{height:auto;padding-left:10px}body.typing #reader.editing.tall #rPics img{height:min(var(--vis) - 90px,62vw);width:auto;aspect-ratio:3/4;border-radius:12px}
+</style>
+<section id="pics" aria-label="お題の絵"><div id="stage"></div><div id="thumbs"></div></section>
+<section class="sheet" aria-label="お話を書く">
+ <div id="titleBox" hidden><label for="title">題名</label><input id="title" placeholder="お話に題名をつけよう" maxlength="80" autocomplete="off"></div>
+ <div id="authorBox" hidden><label for="author">作者</label><input id="author" placeholder="書いた人の名前" maxlength="40" autocomplete="off"></div>
+ <div class="foot"><label for="text" id="pageNo"></label><span id="len"></span><button id="hintBtn" class="bare"><svg class="i" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.500c1 1 1 1.500 1 2.500h6c0-1 0-1.500 1-2.500A6 6 0 0 0 12 3z"/></svg>ヒント</button></div>
+ <textarea id="text" placeholder="だれが、どこで、なにをしているかな？"></textarea>
+ <p id="hint" hidden></p>
+ <div class="turn"><button id="prev">前の絵</button><button id="next" class="go">次の絵</button><button id="typed">閉じる</button><button id="save" class="go" hidden>本棚にしまう</button></div>
+ <p id="msg" role="status" hidden></p>
+</section>
+<div class="bar" id="duoBar" hidden><button id="duoDraw">お題を変える</button><button id="duoQuit">ふたりをやめる</button></div>
+<div class="bar" id="soloBar">
+ <button id="draw"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h10l6 8M4 16h3l3-3M14 8l3-3M20 16h-5M17 5l3 3-3 3M17 13l3 3-3 3"/></svg>新しいお題</button>
+ <button id="undo" hidden aria-label="前のお題に戻す"><svg class="i" viewBox="0 0 24 24"><path d="M9 5L4 10l5 5M4 10h10a6 6 0 0 1 0 12h-3"/></svg></button>
+</div>
+</main>
+
+<main id="shelf" hidden>
+<style>
+#shelf{padding-bottom:48px}
+#find{width:100%;min-height:46px;border:0;border-radius:23px;background:var(--sheet);padding:8px 18px;margin-bottom:12px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
+#list button{display:block;text-align:left;padding:0;border-radius:16px;overflow:hidden;width:100%}
+#list .pics{display:block}#list .pics :is(svg,img){aspect-ratio:16/10;height:auto}
+#list .t{display:block;padding:12px 16px 14px;font-weight:500}
+#list b{display:block;font-size:19px;line-height:1.35;overflow-wrap:anywhere}
+#list small{font-size:14px;color:var(--soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+#list img.tall{object-position:50% 45%}
+#addRow{margin:20px 0 0;text-align:center}#keepNote{margin:18px auto 0;max-width:30em;font-size:14px;line-height:1.6;color:var(--soft)}
+#empty{text-align:center;padding:24px 0}
+#empty svg{width:min(100%,340px);height:auto}
+</style>
+<input id="find" type="search" placeholder="物語をさがす" aria-label="物語をさがす" hidden>
+<div id="list"></div>
+<p id="keepNote" class="soft">本棚はこの端末のブラウザの中だけにあります。しばらく開かないと消えることがあるので、大事なお話はコピーして残してください。</p>
+<p id="addRow"><button id="addBtn"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>お題の絵を足す</button></p>
+<div id="empty"><svg viewBox="0 0 340 150" aria-hidden="true"><path fill="#8a5230" d="M10 122h320v14H10z"/><path fill="#d63a2b" d="M40 42h24v80H40z"/><path fill="#2f7fa8" d="M66 54h18v68H66z"/><path fill="#fff" d="M86 36h28v86H86z"/><path fill="#2f8a6d" d="m120 122 24-76 20 6-22 70z"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="7 7" d="M196 44h26v78h-26zM228 56h20v66h-20zM254 40h28v82h-28z"/></svg>
+<p id="emptyText">まだ本はありません。<br>最初の1冊を書いてみましょう。</p><button id="toWrite" class="go">書きに行く</button></div>
+</main>
+
+<style>
+dialog{border:0;border-radius:20px;background:var(--sheet);color:var(--ink);width:min(720px,calc(100vw - 20px));max-height:calc(100dvh - 24px);padding:0;overflow:auto}
+dialog::backdrop{background:rgba(20,12,40,.72)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px}
+.acts button{background:var(--line);padding-inline:11px}#rActs{gap:5px}.acts button.go{background:var(--go)}
+.acts .end{margin-left:auto}
+/* 読む画面：画面いっぱいの絵本。縦長は絵が上で文が下、横長は絵が左で文が右 */
+html:has(#reader[open]){overflow:hidden}
+#reader{inset:0;margin:0;width:100%;max-width:none;height:100dvh;max-height:none;border-radius:0;overflow:hidden}
+#reader[open]{display:grid;grid-template:"p" auto "b" minmax(0,1fr) "m" auto "a" auto "n" auto/minmax(0,1fr)}
+#rPics{grid-area:p}#rBody,#rEdit{grid-area:b;overflow:hidden}#rEdit:not([hidden]){display:flex;flex-direction:column}#rEdit #eText{flex:1 1 0;min-height:0;field-sizing:fixed}#rEdit :is(#eTitle,#eAuthor){flex:none}#rEdit #eAuthor{font-size:17px}
+#rAuthor{margin:14px 0 auto;text-align:center;font-weight:700;font-size:clamp(18px,4vmin,28px)}#rBody h2:has(+#rAuthor:not([hidden])){margin-bottom:0}#rMsg{grid-area:m}#reader .acts{grid-area:a}#rNav{grid-area:n}
+#rPics,#rBody{touch-action:pinch-zoom}#rPics :is(svg,img){aspect-ratio:4/3;height:auto;max-height:58dvh;object-fit:contain}
+#reader.editing #rPics :is(svg,img){max-height:30dvh}
+@media(min-aspect-ratio:6/5) and (min-width:560px){
+ #reader[open]{grid-template:"p b" minmax(0,1fr) "p m" auto "p a" auto "p n" auto/min(133.333dvh,62vw) minmax(0,1fr)}
+ #rPics{height:100dvh}#reader:is(.editing,[open]) #rPics :is(svg,img){height:100%;max-height:none;aspect-ratio:auto}
+}
+#rPics>*{animation:deal .3s both}
+#rBody{padding:0 22px 8px;display:flex;flex-direction:column}#rBody .none{color:var(--soft)}#rNav{display:flex;align-items:center;gap:6px;padding:8px 10px max(10px,env(safe-area-inset-bottom))}#rNav button{flex:1;padding-inline:8px;background:var(--line)}#rNav button.ic{flex:0 0 44px;padding:0;background:none}#rNav button.ic[aria-expanded=true]{background:var(--line)}#rNav button.go{background:var(--go)}#rNo{font-weight:700;min-width:46px;text-align:center}
+/* 絵の下のほう（地面の色）をのばし、ぼかして画面全体に敷き、絵の下のふちを溶かして、文章まで同じ場面に見せる */
+#rBack{position:absolute;inset:0;overflow:hidden}#rBack :is(svg,img){position:absolute;left:-12%;bottom:-12%;width:124%;height:480%;max-width:none;object-fit:fill;filter:blur(34px)}
+#rBack::after{content:"";position:absolute;inset:0;background:light-dark(rgb(255 255 255/.66),rgb(40 32 66/.82))}
+#reader>:not(#rBack){position:relative}
+#reader:not(.editing) #rPics :is(svg,img){-webkit-mask:linear-gradient(#000 88%,transparent);mask:linear-gradient(#000 88%,transparent)}
+@media(min-aspect-ratio:6/5) and (min-width:560px){#reader:not(.editing) #rPics :is(svg,img){-webkit-mask:linear-gradient(90deg,#000 92%,transparent);mask:linear-gradient(90deg,#000 92%,transparent)}#rBody{padding-left:8px}#rBody #rText{margin-block:auto}}
+/* 上下のはしに寄せない。背の高い画面ほど、絵を下げてボタンを上げ、親指が届くところに置く */
+#reader{padding-block:clamp(10px,(100dvh - 480px)*.24,150px) clamp(8px,(100dvh - 480px)*.17,120px)}
+#reader.editing{padding-top:14px}
+#rNav button{min-height:54px;border-radius:27px;font-size:17px}#rNav button.ic{flex-basis:48px}#rNav #rNext{flex-grow:1.5}
+#reader:not(.editing){cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* 前へ・次へは、書き直すときだけ見せる（読むときは画面の左右を押す。読み上げソフトとキーボード用に要素は残す） */
+#reader:not(.editing) #rNav :is(#rPrev,#rNext){position:absolute;width:1px;height:1px;min-height:0;padding:0;overflow:hidden;clip-path:inset(50%)}
+#reader:not(.editing) #rNav{justify-content:space-between}#reader:not(.editing) #rNo{flex:1;font-size:17px}
+@media(max-aspect-ratio:6/5),(max-width:559px){#reader:not(.editing) #rPics :is(svg,img){-webkit-mask:linear-gradient(transparent,#000 9%,#000 88%,transparent);mask:linear-gradient(transparent,#000 9%,#000 88%,transparent)}
+ #rBack :is(svg,img)+:is(svg,img){bottom:auto;top:-12%;height:300%;-webkit-mask:linear-gradient(#000 12%,transparent 20%);mask:linear-gradient(#000 12%,transparent 20%)}}
+@media(min-aspect-ratio:6/5) and (min-width:560px){#reader,#reader.editing{padding-block:0}#rBack>:nth-child(2){display:none}#rBody,#rEdit{padding-top:max(16px,5dvh)}#rNav{padding-bottom:max(16px,8dvh)}}
+/* 縦型の絵：画面の上から広く見せ、文章は絵のすぐ下。お話が長いときは絵を少し低くする */
+@media(max-aspect-ratio:6/5),(max-width:559px){
+ #reader.tall:not(.editing,.cover){padding-top:0}
+ #reader.tall:not(.editing) #rPics img{height:min(133.333vw,60dvh);max-height:none;aspect-ratio:auto;object-fit:cover;object-position:50% 55%;-webkit-mask:linear-gradient(#000 86%,transparent);mask:linear-gradient(#000 86%,transparent)}
+ #reader.tall.long:not(.editing) #rPics img{height:min(133.333vw,48dvh)}
+}
+@media(min-aspect-ratio:6/5) and (min-width:560px){#reader.tall[open]:not(.cover){grid-template-columns:min(75dvh,48vw) minmax(0,1fr)}#reader.tall #rBody{padding-inline:5vw}}
+/* ふたりのお話：同じ絵のまま、読む人を切り替える */
+#rWho{grid-area:m;display:flex;gap:4px;margin:0 16px;padding:3px;border-radius:24px;background:var(--line)}
+#rWho button{flex:1;min-height:40px;padding:2px 10px;background:none;overflow:hidden;white-space:nowrap}#rWho button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#reader:has(#rMsg:not([hidden])) #rWho{display:none}
+/* さいごのページ：「おしまい」と、もう一度のボタン */
+#reader.fin #rBody h2{margin-bottom:0}#rAgain{margin:30px auto auto;min-height:64px;border-radius:32px;padding-inline:44px;font-size:21px}
+/* 表紙：題名だけ */
+#reader.cover{background:var(--bg)}#reader.cover #rNav{justify-content:center}#reader.cover #rNav button{max-width:200px}
+#reader.cover[open]{grid-template:"b" minmax(0,1fr) "m" auto "a" auto "n" auto/minmax(0,1fr)}
+#rBody h2{font-size:clamp(34px,9vmin,76px);line-height:1.4;margin:auto;text-align:center;text-wrap:balance;word-break:auto-phrase;overflow-wrap:anywhere}
+#reader.cover .acts button:not(.go),#reader.cover #rNav button:not(.go,.ic){background:var(--sheet)}
+#rText{white-space:pre-wrap;overflow-wrap:anywhere;font-size:20px;line-height:1.8;margin:0;padding:2px 0 12px}
+#rEdit{background:none}
+#rMsg{margin:0;padding:0 20px 6px;font-weight:700}
+</style>
+<dialog id="reader" aria-label="物語を読む"><div id="rBack" aria-hidden="true"></div><div id="rPics"></div>
+ <div id="rBody"><h2 id="rTitle"></h2><p id="rAuthor" hidden></p><button id="rAgain" class="go" hidden>もう一度</button><p id="rText"></p></div>
+ <div id="rEdit" class="sheet" hidden><input id="eTitle" aria-label="題名" placeholder="題名" maxlength="80" autocomplete="off"><input id="eAuthor" aria-label="作者" placeholder="作者" maxlength="40" autocomplete="off"><textarea id="eText" aria-label="この絵のお話" placeholder="この絵のお話"></textarea></div>
+ <div id="rWho" role="group" aria-label="だれのお話を読むか" hidden><button data-k="0"></button><button data-k="1"></button></div>
+ <div id="rNav"><button id="rMenu" class="ic" aria-label="書き直す・コピー・削除" aria-expanded="false" aria-controls="rActs"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="4"/></svg></button><button id="rPrev">前へ</button><span id="rNo"></span><button id="rNext" class="go">次へ</button><button id="rX" class="ic" aria-label="閉じる"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <p id="rMsg" role="status"></p>
+ <div class="acts" id="rActs"><button id="edit">書き直す</button><button id="copy">コピー</button><button id="del">削除</button></div>
+ <div class="acts" id="eActs" hidden><button id="eCancel">やめる</button><button id="eSave" class="go end">保存する</button></div>
+ <div class="acts" id="dActs" hidden><button id="dNo">残しておく</button><button id="dYes" class="go end">削除する</button></div>
+</dialog>
+
+<style>
+#add section{padding:18px 18px 4px}#add h2{font-size:21px;margin-bottom:8px}#add p{margin:0 0 10px}
+#add select,#add textarea{width:100%;font-size:16px;border:2px solid var(--line);border-radius:12px;background:var(--bg);background:transparent;padding:10px 12px;min-height:46px}
+#add option{color:#272040;background:#fff}
+#prompt{height:260px;resize:vertical;line-height:1.6;margin-top:8px}
+#add .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+#add .row button,.pickfile{background:var(--line)}#add .row button.go{background:var(--go)}
+.pickfile{position:relative;display:inline-grid;place-items:center;min-height:44px;border-radius:22px;padding:8px 18px;font-weight:700;cursor:pointer}
+.pickfile input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.pickfile:focus-within{outline:3px solid var(--go);outline-offset:2px}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.four img{aspect-ratio:4/3;height:auto;border-radius:6px}.four img.tall{aspect-ratio:3/4}#add a{color:inherit;font-weight:700}
+.mine{display:flex;align-items:center;gap:8px;margin-bottom:8px}.mine .four{flex:1}.mine button{background:var(--line)}
+</style>
+<style>
+#duo{inset:0;margin:0;width:100%;max-width:none;height:100dvh;max-height:none;border-radius:0;background:var(--bg);padding:24px}
+#duo[open]{display:grid;align-content:center;justify-items:center}
+#duo section{width:min(100%,460px);display:grid;gap:22px}#duo h2{font-size:clamp(28px,8vmin,44px);text-align:center;word-break:auto-phrase;text-wrap:balance}
+#duo ol{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:n}#duo li{counter-increment:n;display:flex;align-items:center;gap:14px;background:var(--sheet);border-radius:18px;padding:14px 16px;font-size:18px;font-weight:700;line-height:1.5}
+#duo li::before{content:counter(n);flex:none;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--bg);text-align:center;line-height:36px}
+#nameIn{width:100%;min-height:68px;border:0;border-radius:18px;background:var(--sheet);padding:8px 16px;font-size:24px;font-weight:700;text-align:center}
+#duo button{min-height:62px;border-radius:31px;font-size:20px}#duo button.bare{min-height:48px;font-size:16px;justify-self:center}
+/* 名前を書くときはキーボードが出るので、そのぶん上に寄せる */
+#duo.name[open]{align-content:start;padding-top:clamp(24px,13dvh,120px)}#duo.name section{gap:16px}#duo:not(.name) #nameIn,#duo.name ol{display:none}
+#pass{inset:0;margin:0;width:100%;max-width:none;height:100dvh;max-height:none;border-radius:0;background:var(--go);color:var(--goink);padding:24px;text-align:center}
+#pass[open]{display:grid;align-content:center;justify-items:center;gap:22px}
+#pass svg{width:min(52vw,210px,28dvh);height:auto}#pass h2{font-size:clamp(28px,8vmin,56px);text-wrap:balance;overflow-wrap:anywhere}#pass p{margin:0;font-size:18px;font-weight:700;text-wrap:balance;word-break:auto-phrase}
+#pass button{min-height:58px;border-radius:29px;padding-inline:30px;font-size:19px;background:var(--goink);color:var(--go)}
+</style>
+<dialog id="zoom" aria-label="大きくした絵"><div id="zoomPic" class="fitbox"></div><button id="zoomX">閉じる</button></dialog>
+<dialog id="duo" aria-labelledby="duoT"><section><h2 id="duoT"></h2>
+ <ol><li>同じ絵を見て、1人ずつお話を書く</li><li>書いたら、もう1人に渡す</li><li>ふたりとも書きおわったら、見せ合う</li></ol>
+ <input id="nameIn" maxlength="8" autocomplete="off" enterkeyhint="done" aria-labelledby="duoT" placeholder="ここに名前">
+ <button id="duoGo" class="go"></button><button id="duoX" class="bare"></button></section></dialog>
+<dialog id="pass" aria-labelledby="passT"><svg viewBox="0 0 200 130" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><rect x="72" y="14" width="56" height="92" rx="10"/><path d="M84 34h32M84 50h32M84 66h20M12 84c18-4 34-4 60 0M188 60c-18 4-34 4-60 0"/><path d="M146 92h34m-12-12 12 12-12 12"/></g></svg>
+ <h2 id="passT"></h2><p id="passP"></p><button id="passGo"></button></dialog>
+
+<dialog id="add" aria-label="お題を足す">
+ <section><h2>1　絵を作る</h2><p>指示文をコピーし、<a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a>に貼ります。登場人物と場面はGeminiが考え、4コマのうち1コマにだけ、さりげない謎が入ります。書きかえてもかまいません。</p>
+  <textarea id="prompt" aria-label="画像生成への指示文"></textarea>
+  <div class="row"><button id="copyP" class="go">指示文をコピー</button><span id="copyMsg" role="status"></span></div></section>
+ <section><h2>2　絵を入れる</h2><p>4コマが1枚になった画像なら、自動で4つに切り分けます。ばらばらの画像なら3〜4枚を順番にえらびます。</p>
+  <div class="row"><label class="pickfile">画像をえらぶ<input id="files" type="file" accept="image/*" multiple></label><button id="addSave" class="go" hidden>お題に足す</button></div>
+  <div id="preview" class="four"></div><p id="addMsg" role="status"></p></section>
+ <section id="mineBox" hidden><h2>足したお題</h2><div id="mine"></div></section>
+ <div class="acts"><button id="addX" class="end">閉じる</button></div>
+</dialog>
+<script>
+{
+const $=i=>document.getElementById(i), KEY='ekara-draft', LOCAL='ekara-stories';
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}};
+const HINTS=['このあと、どうなると思う？', '絵と絵のあいだに、なにがあったのかな？', 'いま、なんて言っているかな？', '主人公に名前をつけてみよう。', 'どんな音が聞こえる？', 'うれしい？ こわい？ どんな気持ちかな。', '絵のそとに、だれかかくれているかも。', 'どうして、そこへ行くことにしたんだろう？', 'おともだちは、心の中でなにを考えている？', 'さいごの絵のつぎの日は、なにをする？', '「むかしむかし、あるところに」ではじめてみよう。', 'いちばんびっくりしたのは、どの絵のとき？', 'どんなにおいがする？', 'もし自分がここにいたら、なにをする？', 'さいごの絵から、さかさまに考えてみよう。'];
+const urls={}; // 自分で足した絵の id → 表示用のURL
+let S={cards:[],n:4,title:'',texts:[],page:0,set:'',prev:null,edit:null,duo:null,solo:null,held:null,talk:null,peek:false,seen:"",view:"title"}, stories=[], open=null, rPage=0, rPart=0, rText='', lastHint='', loaded=false;
+// お題は「1組＝同じ主人公のひとつのお話」。絵は img/組の名前＋1〜4.webp、並びはお話の順。
+// 組を足すときは、絵4枚を置いてここに1行。名前は保存した物語とつながるので変えない
+const SETS={bear:['赤いたまごを見つけた、くまの子と青い小鳥','たまごをかかえて橋をわたる、くまの子','雨の中、大きな葉っぱをかさにして、ひびの入ったたまごを守るくまの子','虹の下、われたからの中でよろこぶくまの子と小鳥'],
+ trunk:['家の前で青いトランクを見つけた男の子と白い犬','光のもれるトランクを引いて坂道を行く男の子と犬','夕暮れの桟橋で、からのトランクにおどろく男の子','夜、ベッドでほほえむ男の子と、窓の外の小さな光'],
+ hat:['風の丘で、赤いぼうしを飛ばされたねずみの女の子','たんぽぽの野原でぼうしを追いかける女の子と、草かげのカメ','カメの背中に乗って、杭にかかったぼうしのところへ池をわたる女の子','木の枝のぼうしの中の小鳥のひなを見る、女の子とカメ'],
+ snow:['自分の赤いマフラーを雪だるまにまいてあげる、うさぎの男の子','星の夜、雪だるまと一緒にそりで丘をすべる、うさぎの男の子','雪がとけて小さくなった雪だるまを見て、泣きそうなうさぎの男の子','春の野原で、雪だるまの形の雲に手をふる、うさぎの男の子'],
+ seed:['リスの男の子から金色のたねをもらう、こぶたの女の子','植木ばちに水をやるこぶたの女の子と、出てきた小さな芽','植木ばちをわって大きな木がのび、びっくりするこぶたとリス','木の上の小屋で、なかまと木の実のおやつを食べるこぶたとリス'],
+ rain:['雨の日、木の下でずぶぬれの黒いこねこを見つける、黄色いかさのアヒルの男の子','こねこをかさに入れて、ならんで雨の道を歩くアヒルの男の子','かさが風で飛ばされ、ハスの葉の下で笑うアヒルとこねこ','雨あがりの虹の下、水たまりでジャンプするアヒルとこねこ'],
+ ghost:['夜のパン屋さんで、オーブンからパンを出すおばけの女の子','朝、おばけを見て逃げる動物の子どもたちと、立ちどまる子犬','おばけの女の子のパンを食べてにっこりする子犬','野原で、おばけと子犬となかまたちのパンのピクニック'],
+ kite:['風の丘で、黄色いたこをあげる、赤いマフラーのぞうの男の子','糸が切れて、森のむこうへ飛んでいくたこを見上げる、ぞうの男の子','高い木にひっかかったたこを、長い首でとってくれるキリン','夕やけの丘で、いっしょにたこをあげるぞうの男の子とキリン'],
+ hoodie:['花畑で、青い小鳥に花をわたす、黄色いパーカーのくまの子','川のそばで、小鳥とサンドイッチを食べるくまの子','赤いパーカーを着て、肩に小鳥をのせたくまの子','星の夜、たき火の前にすわる、赤いパーカーのくまの子と小鳥'],
+ chest:['きのこの家の前で、手をふる赤いぼうしの男の子と黄色い服の女の子','シートの上で、ふたりでサンドイッチを食べる','シートの上にある、大きな宝箱を見るふたり','光る宝箱をあけるふたり'],
+ apple:['かごを持って森の道を歩く、赤いオーバーオールのくまとひよこ','野原でサンドイッチを食べるくまとひよこ','夕やけの道にある、大きな赤いりんご','家の前で、リュックをのぞくくまと、そばのひよこ'],
+ orb:['大きなきのこの下で会う、きつねの子と子ぞう','きのこのみきの階段をのぼるふたり','きのこの上の切り株にある、青く光る玉','光る玉が、きつねの子の頭の上にうかんでいる'],
+ jam:['森でブルーベリーをつむ、青いくまの子とオレンジ色のうさぎの女の子','きのこの家の台所で、ふたりでジャムを作る','棚にジャムのびんをならべる。ひとつのびんの中に、金色の鍵が入っている','かごを持って、手をつないで森の道を行くくまの子とうさぎ'],
+ oak:['大きな木の前で、うれしそうに会う青いくまの子とピンクのうさぎの女の子','大きな木のまわりを、ふたりで走る','草の上の古い鍵のそばで、まじめな顔のくまの子。うさぎは歩いていく','大きな木にもたれてすわる、くまの子とうさぎ'],
+ pond:['夜の池で、水にうつったまんまるの月を見つける、水色の服のハリネズミの女の子','池の水をバケツですくうと、月がバケツの中に入った','ほたるの飛ぶ夜の野原を、バケツをそっとかかえて帰るハリネズミの女の子','おうちの前で、おばあちゃんにバケツを見せて、空の月を指さすハリネズミの女の子']};
+const PICS={}; // 絵の名前 → 説明
+for(const k in SETS)SETS[k].forEach((t,i)=>PICS[k+(i+1)]=t);
+const TALL=['hat','snow','seed','rain','ghost','kite','pond','jam','oak','hoodie','chest','apple','orb']; // SETS のうち、縦型（3:4）の絵の組の名前。これから足す組は縦型にして、ここにも書く
+let mine=[]; // 自分で足した組 {id,imgs:[画像id],at,tall:縦型なら1}
+const isA=c=>typeof c.a==='string'&&/^[\w-]{8,80}$/.test(c.a);
+const tall=c=>isA(c)?c.t===1:TALL.includes(String(c?.p).replace(/\d$/,'')), cls=c=>tall(c)?' class="tall"':'';
+const draw1=c=>isA(c)?`<img${cls(c)} src="${urls[c.a]||''}" alt="自分で足した絵">`:`<img${cls(c)} src="img/${c.p}.webp" alt="${PICS[c.p]}">`;
+const label=c=>isA(c)?'自分で足した絵':PICS[c.p];
+const allSets=()=>[...Object.keys(SETS),...mine.map(m=>m.id)];
+const full=id=>Object.hasOwn(SETS,id)?SETS[id].map((_,i)=>({p:id+(i+1)})):(m=>(m?.imgs||[]).map(a=>m.tall?{a,t:1}:{a}))(mine.find(m=>m.id===id));
+// 4枚より少ないときは、どれかを抜く。抜けたところも想像する遊びになる。順番は変えない
+const take=(id,n)=>{const a=full(id);while(a.length>n)a.splice(Math.random()*a.length|0,1);return a};
+// 全部のお題がひと回りするまで、同じお題は出さない
+let bag=ls.get('ekara-sets')||[];
+function nextSet(){
+  const all=allSets(),good=id=>all.includes(id)&&id!==S.set&&id!==S.talk?.set;bag=bag.filter(id=>all.includes(id));
+  if(!bag.some(good)){bag=[...all];for(let i=bag.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[bag[i],bag[j]]=[bag[j],bag[i]]}}
+  const i=Math.max(0,bag.findIndex(good)),[id]=bag.splice(i,1);ls.set('ekara-sets',bag);return id;
+}
+const ok=c=>Array.isArray(c)&&c.length>0&&c.length<5&&c.every(x=>x&&typeof x==='object');
+const pics=c=>c.map(draw1).join('');
+const keep=()=>ls.set(KEY,{cards:S.cards,n:S.n,set:S.set,title:S.title,author:S.author,texts:S.texts,page:S.page,prev:S.prev,duo:S.duo,solo:S.solo,held:S.held});
+const joined=t=>t.map(x=>x.trim()).filter(Boolean).join('\n\n'), written=()=>S.texts.some(x=>x&&x.trim());
+const CHECK='<svg class="ok" viewBox="0 0 24 24" aria-label="書いた"><path d="M5 12l5 5 9-10"/></svg>';
+// 左右になぞってめくる
+const swipe=(el,f)=>{let x=null,y;el.addEventListener('touchstart',e=>{x=e.touches.length===1?e.touches[0].clientX:null;y=e.touches[0].clientY},{passive:true});el.addEventListener('touchend',e=>{if(x===null)return;const t=e.changedTouches[0],d=t.clientX-x;if(Math.abs(d)>45&&Math.abs(d)>Math.abs(t.clientY-y)*1.5)f(d<0?1:-1);x=null},{passive:true})};
+const say=(el,t)=>{el.textContent=t;el.hidden=!t};
+
+/* ---- 書く：絵1枚につき、お話をひとつ（S.texts は S.cards と同じ並び） ---- */
+const marks=()=>{[...$('thumbs').children].forEach((b,i)=>{b.querySelector('.ok')?.remove();if(S.texts[i]?.trim())b.insertAdjacentHTML('beforeend',CHECK)});
+  $('len').textContent=[...(S.texts[S.page]||'').replace(/\s/g,'')].length+'文字';$('save').disabled=!written();$('save').textContent=S.duo?'書きおわった':'本棚にしまう';$('soloBar').hidden=!!S.duo;$('duoBar').hidden=!S.duo;$('authorBox').hidden=!!S.duo||S.page!==S.cards.length-1;$('duoDraw').hidden=!(S.duo&&S.duo.turn===0&&!written())};
+function show(i){ // i 枚目を開く
+  $('pics').classList.toggle('tall',tall(S.cards[0]));const last=S.cards.length-1;S.page=Math.max(0,Math.min(i,last));
+  $('stage').innerHTML=draw1(S.cards[S.page]);
+  [...$('thumbs').children].forEach((b,k)=>k===S.page?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
+  $('pageNo').textContent=S.duo?`${who(S.duo.turn)}の番・${S.page+1}枚目`:`${S.page+1}枚目のお話`;$('text').value=S.texts[S.page]||'';$('title').value=S.title;
+  $('prev').disabled=S.page===0;$('next').hidden=S.page===last;$('save').hidden=$('titleBox').hidden=$('authorBox').hidden=S.page!==last;$('author').value=S.author||'';
+  say($('hint'),'');marks();keep();
+}
+function cards(){
+  $('thumbs').innerHTML=S.cards.map((c,i)=>`<button data-i="${i}" aria-label="${i+1}枚目">${draw1(c)}<i>${i+1}</i></button>`).join('');
+  $('undo').hidden=!S.prev; show(S.page);
+}
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+// お題を変える。同じ絵が残るときは、その絵に書いたお話も残す
+function change(set,next){
+  const was=S.cards,t=S.texts;S.prev=written()?{cards:was,texts:t,title:S.title,set:S.set,n:S.n,page:S.page}:null;
+  S.texts=next.map(c=>t[was.findIndex(o=>same(o,c))]||'');if(set!==S.set)S.title='';
+  S.set=set;S.cards=next;S.page=0;cards();say($('msg'),'');
+}
+$('draw').onclick=$('duoDraw').onclick=()=>{const id=nextSet();S.seen='';change(id,take(id,S.n));enter()};
+$('undo').onclick=()=>{Object.assign(S,S.prev);S.prev=null;cards()};
+// 枚数は「まず見る」画面でえらぶ。お題はそのままで、出す絵の数だけ変える
+$('counts').onclick=()=>{const n=S.n=S.n===4?3:4; // 押すたびに3枚と4枚が入れかわる
+  if(S.peek){const back=S.prev;const id=allSets().includes(S.set)?S.set:nextSet();change(id,take(id,n));S.prev=back;cards()}
+  else{S.talk={set:S.talk.set,cards:take(S.talk.set,n),at:-1,done:false};keep()}
+  paint()};
+const turn=d=>{const to=S.page+d;if(to<0||to>=S.cards.length)return;show(to)};
+$('thumbs').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)};
+$('prev').onclick=()=>turn(-1);$('next').onclick=()=>turn(1);swipe($('stage'),turn);
+$('title').oninput=e=>{S.title=e.target.value;keep()};
+$('author').oninput=e=>{S.author=e.target.value;ls.set('ekara-author',S.author);keep()}; // 作者名は次のお話にも引きつぐ
+$('text').oninput=e=>{S.texts[S.page]=e.target.value;marks();keep();say($('msg'),'')};
+$('hintBtn').onclick=()=>{let h;do h=HINTS[Math.random()*HINTS.length|0];while(h===lastHint);lastHint=h;say($('hint'),h)};
+
+/* ---- 打っているあいだの画面 ----
+   キーボードが出たあとの高さは、分かるときは実際の値、分からないとき（iPhoneの埋め込み画面など）は見積もりを使う */
+{
+const FIELDS='#text,#title,#author,#eText,#eTitle,#eAuthor',vv=window.visualViewport,B=document.body;let base=innerHeight,baseW=innerWidth,seen=false,offT;
+const on=()=>B.classList.contains('typing');
+const measure=()=>{
+  if(!on()||innerWidth!==baseW){base=innerHeight;baseW=innerWidth;seen=false;if(!on())return}
+  const real=Math.min(innerHeight,vv&&vv.scale<1.05?vv.height:innerHeight),shown=real<base-80;
+  if(seen&&!shown){document.activeElement?.blur();return} // キーボードだけ閉じられた
+  if(shown)seen=true;
+  const guess=base-(screen.height>=screen.width&&innerHeight>=innerWidth*.9?.47*Math.max(screen.height,screen.width):.5*Math.min(screen.height,screen.width));
+  B.style.setProperty('--vis',Math.round(Math.max(200,shown?real:guess))+'px');B.style.setProperty('--top',Math.round(vv?.offsetTop||0)+'px');
+};
+addEventListener('focusin',e=>{if(!e.target.matches?.(FIELDS)||!matchMedia('(pointer:coarse)').matches)return;clearTimeout(offT);
+  if(!on()){base=innerHeight;baseW=innerWidth;seen=false}B.classList.add('typing');B.classList.toggle('meta',/^(title|author)$/.test(e.target.id));measure();scrollTo(0,0);setTimeout(()=>{if(on())scrollTo(0,0)},350)});
+addEventListener('focusout',()=>{clearTimeout(offT);offT=setTimeout(()=>{if(!document.activeElement?.matches?.(FIELDS)){B.classList.remove('typing','meta');scrollTo(0,0);measure()}},120)});
+addEventListener('mousedown',e=>{if(on()&&e.target.closest('button'))e.preventDefault()}); // ボタンを押してもキーボードを閉じない。続けて次の絵を書ける
+addEventListener('resize',measure);vv?.addEventListener('resize',measure);vv?.addEventListener('scroll',measure);
+$('typed').onclick=()=>document.activeElement?.blur();
+}
+
+/* ---- 保存先：お話は localStorage、足した絵は IndexedDB。どちらもこの端末のブラウザだけ ---- */
+const local={where:'この端末のブラウザ',async put(s){const a=(ls.get(LOCAL)||[]).filter(x=>x.id!==s.id);if(!ls.set(LOCAL,[s,...a]))throw 0;stories=[s,...a];shelf()},async del(id){const a=(ls.get(LOCAL)||[]).filter(x=>x.id!==id);if(!ls.set(LOCAL,a))throw 0;stories=a;shelf()}};
+const clean=s=>({id:s.id,title:String(s.title||''),author:String(s.author||''),text:String(s.text||''),cards:ok(s.cards)?s.cards:[],texts:Array.isArray(s.texts)?s.texts.map(x=>String(x||'')):null,at:+s.at||0,ed:+s.ed||0,pair:String(s.pair||''),seat:+s.seat?1:0});
+const mate=s=>s&&s.pair?stories.find(x=>x.pair===s.pair&&x.seat!==s.seat):null, penName=s=>s.author||(s.seat+1)+'人目'; // ふたりで書いたときの、相手のお話
+const store=local;
+const idb=new Promise((y,n)=>{const r=indexedDB.open('ekara',1);r.onupgradeneeded=()=>{r.result.createObjectStore('img');r.result.createObjectStore('sets',{keyPath:'id'})};r.onsuccess=()=>y(r.result);r.onerror=()=>n(r.error)});idb.catch(()=>{});
+const tx=async f=>{const d=await idb;return new Promise((y,n)=>{const t=d.transaction(['img','sets'],'readwrite');f(t.objectStore('img'),t.objectStore('sets'));t.oncomplete=()=>y();t.onerror=t.onabort=()=>n(t.error)})};
+const newId=k=>k+Date.now().toString(36)+(Math.random()*1e9|0).toString(36);
+// 画像は ArrayBuffer で入れる（古い iPhone は Blob のまま入れると読めないことがある）
+const addSet=async(bs,up)=>{const bufs=await Promise.all(bs.map(b=>b.arrayBuffer())),imgs=bufs.map((_,i)=>newId('i'+i)),m={id:newId('m'),imgs,at:Date.now(),...(up?{tall:1}:{})};
+  await tx((img,sets)=>{bufs.forEach((b,i)=>img.put(b,imgs[i]));sets.put(m)});bs.forEach((b,i)=>urls[imgs[i]]=URL.createObjectURL(b));return m};
+const delSet=id=>tx((_,sets)=>sets.delete(id)); // 絵は残す。その絵で書いたお話が本棚にあるため
+const boot=(async()=>{
+  await 0; // このあとの定義がそろってから本棚を描く
+  stories=(ls.get(LOCAL)||[]).map(clean);loaded=true;shelf();
+  try{let k,v,s;await tx((img,sets)=>{k=img.getAllKeys();v=img.getAll();s=sets.getAll()});
+    k.result.forEach((id,i)=>urls[id]=URL.createObjectURL(new Blob([v.result[i]],{type:'image/jpeg'})));mine=s.result.sort((a,b)=>b.at-a.at)}catch{}
+})();
+const limit=(p,ms=15000)=>Promise.race([p,new Promise((_,n)=>setTimeout(n,ms,'timeout'))]);
+
+$('save').onclick=async()=>{
+  if(!written())return;
+  if(S.duo)return duoDone();
+  const texts=S.cards.map((_,i)=>(S.texts[i]||'').trim());
+  const b=$('save'),s={id:'s'+Date.now().toString(36)+(Math.random()*1e6|0).toString(36),title:S.title.trim(),author:String(S.author||'').trim(),text:joined(texts),texts,cards:S.cards,at:Date.now(),ed:0};
+  b.disabled=true;b.textContent='しまっています';
+  try{
+    await limit(boot);await limit(store.put(s));
+    if(!stories.some(x=>x.id===s.id)){stories=[s,...stories];shelf()}
+    S.title='';S.texts=[];S.page=0;S.prev=null;S.set=nextSet();S.cards=take(S.set,S.n);cards();
+    navigator.storage?.persist?.().catch(()=>{});say($('msg'),'');go('shelf');read(s);
+  }catch{say($('msg'),'保存できませんでした。文章はここに残っているので、少し待ってもう一度押してください。')}
+  marks();
+};
+
+/* ---- ふたりで遊ぶ：1人目が書く → 渡す → 2人目が書く → 見せ合う ----
+   S.duo={names,turn:0か1,first:1人目のお話,wait:渡す画面の途中,pair:2つのお話をつなぐid}
+   S.solo=ひとりで書きかけていたもの。ふたりが終わったら戻す。
+   本棚には、書いた人ごとに1冊ずつ入れ、同じ pair の2冊をひと組として見せる */
+const who=k=>S.duo.names[k];
+const grab=()=>({cards:S.cards,set:S.set,title:S.title,texts:S.texts,page:S.page,prev:S.prev});
+// S.held=とちゅうで置いてある「ふたり」。タイトルからひとりで書くほうへ移ったとき、ここに取っておく
+// 書く前に、まず全部の絵を見る。お題ごと（ふたりのときは人ごと）に1回で、書きかけがあれば出さない
+const seenKey=()=>S.set+(S.duo?S.duo.pair+S.duo.turn:'');
+const enter=()=>{S.peek=!written()&&S.seen!==seenKey();go(S.peek?'talk':'write')};
+const resume=()=>{if(S.duo?.wait){go('write');handOver()}else enter()};
+const soloOn=()=>{if(S.duo){const h={...grab(),duo:S.duo};duoEnd();S.held=h;keep()}};
+$('soloBtn').onclick=()=>{soloOn();say($('msg'),'');enter()};
+$('duoBtn').onclick=()=>{
+  if(!S.duo&&S.held){const h=S.held;S.solo=written()||S.title.trim()?grab():null;Object.assign(S,h,{held:null});cards()}
+  if(S.duo){say($('msg'),'');return resume()}
+  duoStep(-1);
+};
+// ふたりの準備：-1=遊び方の説明だけ、0=1人目が名前を書く、1=渡されたあと、2人目が自分で名前を書く
+let duoAt=-1;
+function duoStep(k){
+  duoAt=k;const d=$('duo'),old=ls.get('ekara-names')||[];d.classList.toggle('name',k>=0);
+  $('duoT').textContent=k<0?'ふたりで遊ぶ':k?'あとに書く人の名前は？':'先に書く人の名前は？';$('duoGo').textContent=k<0?'はじめる':'絵を見る';
+  $('duoX').textContent=k<0?'やめる':'もどる';$('duoX').hidden=k===1;
+  $('nameIn').value=k<0?'':old[k]||(k?'':String(S.author||'').slice(0,8));
+  if(!d.open)d.showModal();(k<0?$('duoGo'):$('nameIn')).focus();
+}
+$('duoX').onclick=()=>duoAt===0?duoStep(-1):$('duo').close();
+$('duo').oncancel=e=>{if(duoAt===1)e.preventDefault()};
+$('nameIn').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('duoGo').click()}};
+$('duoGo').onclick=()=>{
+  if(duoAt<0)return duoStep(0);
+  const raw=$('nameIn').value.trim(),saved=ls.get('ekara-names')||['',''];saved[duoAt]=raw;ls.set('ekara-names',saved);
+  if(duoAt===1){let b=raw||'2人目';if(b===who(0))b+='（2）';S.duo.names[1]=b;S.duo.wait=false;$('duo').close();show(0);enter();return}
+  const names=[raw||'1人目','2人目'];
+  if(written()||S.title.trim()){S.solo=grab();S.set=nextSet();S.cards=take(S.set,S.n)} // 書きかけは取っておき、別のお題ではじめる
+  Object.assign(S,{title:'',texts:S.cards.map(()=>''),page:0,prev:null,duo:{names,turn:0,first:null,wait:false,pair:'p'+Date.now().toString(36)+(Math.random()*1e6|0).toString(36)}});
+  $('duo').close();cards();say($('msg'),'');enter();
+};
+function duoEnd(){
+  S.duo=null;const o=S.solo;S.solo=null;
+  if(o)Object.assign(S,o);else{S.set=nextSet();Object.assign(S,{cards:take(S.set,S.n),title:'',texts:[],page:0,prev:null})}
+  cards();
+}
+let quitT;$('duoQuit').onclick=()=>{const b=$('duoQuit');clearTimeout(quitT);if(b.dataset.sure){delete b.dataset.sure;b.textContent='ふたりをやめる';say($('msg'),'');duoEnd();return go('title')}
+  b.dataset.sure=1;b.textContent='本当にやめる（お話は消えます）';quitT=setTimeout(()=>{delete b.dataset.sure;b.textContent='ふたりをやめる'},5000)};
+function pass(t,p,b,f){$('passT').textContent=t;$('passP').textContent=p;$('passGo').textContent=b;$('passGo').onclick=()=>{$('pass').close();f()};if(!$('pass').open)$('pass').showModal()}
+$('pass').oncancel=e=>e.preventDefault();
+const handOver=()=>pass('もう1人に渡してね',`${who(0)}のお話は、書きおわるまで見えません。`,'うけとった',()=>duoStep(1));
+async function duoDone(){
+  const d=S.duo,mineNow={title:S.title.trim(),texts:S.cards.map((_,i)=>(S.texts[i]||'').trim())};
+  if(d.turn===0){d.first=mineNow;d.turn=1;d.wait=true;S.title='';S.texts=S.cards.map(()=>'');S.page=0;cards();say($('msg'),'');handOver();return}
+  const at=Date.now(),b=$('save'),two=[d.first,mineNow].map((x,k)=>({id:d.pair+k,title:x.title,text:joined(x.texts),texts:x.texts,cards:S.cards,at:at-k,ed:0,author:d.names[k],pair:d.pair,seat:k}));
+  b.disabled=true;b.textContent='しまっています';
+  try{
+    await limit(boot);for(const x of two)await limit(store.put(x));
+    stories=[...two,...stories.filter(x=>x.pair!==d.pair)];duoEnd();shelf();
+    navigator.storage?.persist?.().catch(()=>{});say($('msg'),'');go('shelf');
+    pass('ふたりとも書きおわり！',`${d.names[0]}のお話から、いっしょに見よう。`,'見せ合う',()=>read(stories.find(x=>x.id===two[0].id)||two[0]));
+  }catch{say($('msg'),'保存できませんでした。お話は残っているので、少し待ってもう一度押してください。');marks()}
+}
+
+/* ---- 本棚 ---- */
+const day=t=>{const d=new Date(t);return `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`};
+const name=s=>s.title||'無題';
+function shelf(){
+  stories.sort((a,b)=>b.at-a.at);
+  const q=$('find').value.trim().toLowerCase(),hit=s=>(s.title+' '+s.author).toLowerCase().includes(q),lead=stories.filter(s=>!(s.seat===1&&mate(s))),a=lead.filter(s=>!q||hit(s)||mate(s)&&hit(mate(s))); // 本棚では中身（お話）を見せないので、さがすのも題名と作者だけ
+  $('count').textContent=lead.length?' '+lead.length:'';
+  $('find').hidden=stories.length<5&&!q;if(S.view==='title')notes();
+  $('list').replaceChildren(...a.map(s=>{const b=document.createElement('button');b.innerHTML=`<span class="pics">${pics(s.cards.slice(0,1))}</span><span class="t"><b></b><small></small></span>`;
+    const m=mate(s);b.querySelector('b').textContent=m?`${penName(s)}と${penName(m)}`:name(s);b.querySelector('small').textContent=m?`「${name(s)}」「${name(m)}」`:s.author?'作者　'+s.author:'作者なし'; // ふたりのお話は1組で1つ
+    b.onclick=()=>read(s);return b}));
+  $('empty').hidden=a.length>0;
+  if(loaded&&!a.length){$('emptyText').innerHTML=q?'見つかりませんでした。':'まだ本はありません。<br>最初の1冊を書いてみましょう。'}
+  else if(!loaded)$('emptyText').textContent='本棚を開いています';
+}
+$('find').oninput=shelf;
+
+const menu=on=>{$('rActs').hidden=!on;$('rMenu').setAttribute('aria-expanded',on)};
+const mode=m=>{menu(false);$('rMenu').hidden=$('rX').hidden=m!=='';$('rNav').hidden=m==='del';$('reader').classList.toggle('editing',m==='edit');$('eActs').hidden=$('rEdit').hidden=m!=='edit';$('rBody').hidden=m==='edit';$('dActs').hidden=m!=='del';say($('rMsg'),m==='del'?(mate(open)?`${penName(open)}のお話だけを削除しますか？ 元には戻せません。`:'この物語を削除しますか？ 元には戻せません。'):'')};
+// 前の版の物語は、お話が1枚ずつに分かれていない（texts がない）。どの絵にも全文をそえる
+// 読む画面のページ。-1 が表紙（題名だけ）、0 からが絵とお話、絵の数と同じ番号が「おしまい」
+function leaf(i){
+  const s=open,n=Math.max(1,s.cards.length),e=S.edit;const fin=i===n&&!e;rPage=fin?n:i<0||i>=n?-1:i;const top=rPage<0||fin;
+  $('rTitle').textContent=fin?'おしまい':name(s);$('rAgain').hidden=!fin;$('reader').classList.toggle('fin',fin);
+  $('reader').classList.toggle('cover',top);$('rPics').hidden=$('rText').hidden=$('eText').hidden=top;$('rTitle').hidden=$('eTitle').hidden=$('eAuthor').hidden=!top;$('rAuthor').textContent=s.author?'作者　'+s.author:'';$('rAuthor').hidden=!top||fin||!s.author||!!e;
+  const m=mate(s);$('rWho').hidden=!m||!!e||fin;if(m)for(const b of $('rWho').children){const x=+b.dataset.k===s.seat?s:m;b.textContent=penName(x);b.setAttribute('aria-pressed',x===s)}
+  const pic=top?'':pics(s.cards.slice(rPage,rPage+1));$('rPics').innerHTML=pic;$('rBack').innerHTML=pic+pic; // 背景は地面用と空用の2枚
+  $('rBack').hidden=top||!!e;
+  const t=top?'':s.texts?s.texts[rPage]||'':s.text;$('rText').textContent=t||'この絵には、ことばがありません。';$('reader').classList.toggle('tall',!top&&!!s.cards[rPage]&&tall(s.cards[rPage]));rText=t;rPart=0;fit();
+  if(e){e.page=rPage;if(!top){$('eText').value=e.texts[rPage]||''}}
+}
+// 文章を空いた場所に収める。絵を低くする → 字を小さくする（17pxまで）→ それでも入らなければ「つづき」に分ける
+let parts=[''];
+function fit(){
+  const el=$('rText'),box=$('rBody'),none=!rText,fin=rPage===Math.max(1,open.cards.length),top=rPage<0||fin;parts=[rText];
+  if(!top&&!S.edit&&$('reader').open){
+    const ok=()=>box.scrollHeight<=box.clientHeight+1,max=Math.round(Math.min(38,Math.max(25,Math.min(innerWidth,innerHeight)*.034)));
+    const put=(t,z)=>{el.textContent=t;el.style.fontSize=z+'px';return ok()};
+    let z=0;el.className='';
+    for(const [long,min] of [[false,20],[true,17]]){$('reader').classList.toggle('long',long);for(let k=max;k>=min&&!z;k--)if(put(rText,k))z=k;if(z)break}
+    if(!z){z=18;parts=[];let rest=rText;
+      while(rest){let a=1,b=rest.length;while(a<b){const m=(a+b+1)>>1;put(rest.slice(0,m),z)?a=m:b=m-1}
+        if(a<rest.length){const cut=Math.max(...['。','\n','」','！','？','、'].map(c=>rest.lastIndexOf(c,a-1)));if(cut>a*.5)a=cut+1} // なるべく文の切れ目で分ける
+        parts.push(rest.slice(0,a).trimEnd());rest=rest.slice(a).trimStart()}}
+    el.style.fontSize=z+'px';
+  }
+  rPart=Math.min(rPart,parts.length-1);el.className=none?'none':'';el.textContent=none?'この絵には、ことばがありません。':parts[rPart];
+  const last=rPage===Math.max(1,open.cards.length)-1,more=rPart<parts.length-1;
+  $('rPrev').disabled=rPage<0;$('rNext').disabled=fin;$('rNo').textContent=(top?S.edit?'表紙':'':`${rPage+1} / ${Math.max(1,open.cards.length)}`)+(more?'　つづく':'');$('rNext').textContent=more?'つづき':last?(after()?'次の人へ':S.edit?'表紙へ':'おしまいへ'):'次へ';
+}
+const after=()=>!S.edit&&open.seat===0?mate(open):null; // 1人目を読みおわったら、2人目の表紙へ
+const step=d=>{const to=rPart+d;if(to>=0&&to<parts.length){rPart=to;fit()}else if(d>0&&rPage===Math.max(1,open.cards.length)-1&&after())read(after());else leaf(rPage+d)};
+$('rWho').onclick=e=>{const b=e.target.closest('button');if(b&&+b.dataset.k!==open.seat&&mate(open))read(mate(open),rPage)};
+const refit=()=>{if(open&&$('reader').open)fit()};addEventListener('resize',refit);document.fonts?.ready.then(refit);
+function read(s,i=-1){
+  open=s;S.edit=null;$('rTitle').textContent=name(s);
+  mode('');if(!$('reader').open)$('reader').showModal();leaf(i);$('rNext').focus({preventScroll:true});
+}
+$('rPrev').onclick=()=>step(-1);$('rNext').onclick=()=>step(1);
+const flip=d=>{if(rPart+d>=0&&rPart+d<parts.length||rPage+d>=-1&&rPage+d<=Math.max(1,open.cards.length)||d>0&&after())step(d)};
+swipe($('rPics'),flip);swipe($('rBody'),flip);
+// 読む画面は、右半分を押すと次へ、左半分を押すと前へ。最後のつぎは「おしまい」（ふたりのときは相手のお話）
+$('reader').onclick=e=>{
+  if(S.edit||!$('dActs').hidden||e.target.closest('button,#rNav,#rWho,.acts')||!getSelection().isCollapsed)return;
+  if(!$('rActs').hidden)return menu(false);
+  if(e.clientX>=innerWidth/2)flip(1);else if(rPage>=0)step(-1);
+};
+$('rMenu').onclick=()=>{say($('rMsg'),'');menu($('rActs').hidden)};
+$('reader').onkeydown=e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight')flip(1);if(e.key==='ArrowLeft')flip(-1)};
+function edit(d){S.edit=d;$('eTitle').value=d.title;$('eAuthor').value=d.author||'';mode('edit');leaf(d.page||0)}
+$('edit').onclick=()=>edit({id:open.id,title:open.title,author:open.author,page:rPage>=open.cards.length?-1:open.texts||rPage<0?rPage:0,texts:open.texts?[...open.texts]:[open.text]});
+$('eTitle').oninput=e=>S.edit.title=e.target.value;$('eAuthor').oninput=e=>S.edit.author=e.target.value;
+$('eText').oninput=e=>{S.edit.texts[rPage]=e.target.value};
+$('eCancel').onclick=()=>read(open,rPage);
+$('eSave').onclick=async()=>{
+  const texts=open.cards.map((_,i)=>(S.edit.texts[i]||'').trim());
+  if(!texts.some(Boolean))return say($('rMsg'),'お話が空です。');
+  const s={...open,title:S.edit.title.trim(),author:String(S.edit.author||'').trim(),text:joined(texts),texts,ed:Date.now()};$('eSave').disabled=true;
+  try{await limit(store.put(s));stories=stories.map(x=>x.id===s.id?s:x);shelf();read(s,rPage)}catch{say($('rMsg'),'保存できませんでした。もう一度押してください。')}
+  $('eSave').disabled=false;
+};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(name(open)+'\n\n'+open.text);say($('rMsg'),'コピーしました。')}catch{say($('rMsg'),'コピーできませんでした。文章を長押しして選んでください。')}};
+$('del').onclick=()=>mode('del');$('dNo').onclick=()=>mode('');
+$('dYes').onclick=async()=>{const id=open.id;$('dYes').disabled=true;try{await limit(store.del(id));stories=stories.filter(x=>x.id!==id);shelf();$('reader').close()}catch{say($('rMsg'),'削除できませんでした。もう一度押してください。')}$('dYes').disabled=false};
+$('rAgain').onclick=()=>read(open.seat===1&&mate(open)||open); // ふたりのときは、1人目の表紙から
+$('rX').onclick=()=>$('reader').close();
+$('reader').oncancel=e=>{if(S.edit)e.preventDefault()}; // 書き直し中に誤って閉じない
+
+
+/* ---- お題を足す ---- */
+// 絵を作る指示文。登場人物と場面は画像生成にまかせ、4コマのうち1コマにだけ、さりげない謎を入れてもらう（即興で話す遊び向け）
+const PROMPT=`絵本の絵を、1枚の縦長（3:4）の画像で作ってください。
+この絵は、見た人が自分でお話を考えて、その場で話す遊びに使います。登場人物と場面は、あなたが考えてください。
+
+【コマ割り】
+・縦2つ、横2つの同じ大きさの4コマ。1コマも縦長の3:4
+・左上、右上、左下、右下の順に場面が進む
+・コマの区切りは細い白い線だけ
+・文字、番号、ふきだし、記号は入れない。はてなマーク、びっくりマーク、汗、音や動きを表す線も描かない
+
+【登場人物】
+・主人公は1人、相手役は1人まで
+・4コマとも、同じ顔、同じ色、同じ服にする
+・遠目でも見分けられる、はっきりした色と形にする
+・謎のためでも、服や色は変えない
+
+【お話のつくり】
+・4コマは同じ世界の、つながった出来事に見えるようにする
+・3コマは、何をしているか一目でわかる、ふつうの絵本の場面にする
+・残りの1コマにだけ、説明がつかないことを1つ入れる。1コマ目には入れない
+・4コマ目で謎を解決しない。理由や結末は、見る人が決められるように残す
+
+【謎の入れ方】次のどれか1つだけ使う
+・場面に合わない表情（うれしい場面なのに真顔、など）
+・なぜそこにあるのかわからない物
+・前のコマとのあいだに、何かあったとしか思えない変化
+・画面の外の何かを見ている
+謎は大げさにせず、まじめな絵本の一場面として、さりげなく描く。
+登場人物が謎を指さしたり、首をかしげたりして、謎の場所を教えない。
+
+【避けること】
+・ギャグ漫画のような顔、変顔、ふざけたポーズ
+・見ただけで正解が1つに決まる場面
+・こわい、気持ち悪い、痛そうな表現
+・実在する作品やキャラクターに似た見た目
+・ピクニックのような、よくある場面。その絵ならではの場所と出来事を考える
+
+【絵柄】
+・幼児向け絵本。丸くてかわいい形、点の目と赤いほっぺ、明るい色
+・クレヨンと絵の具のような手ざわり、すっきりした背景
+
+【構図】
+・登場人物は各コマのまんなかに大きく
+・上のほうは、空や天井などの背景にする
+・顔や大事な物は、コマのはしに寄せない`;
+const prompt_=()=>{$('prompt').value=PROMPT;$('copyMsg').textContent=''};
+$('copyP').onclick=async()=>{try{await navigator.clipboard.writeText($('prompt').value);$('copyMsg').textContent='コピーしました'}catch{$('prompt').select();$('copyMsg').textContent='長押しでコピーしてください'}};
+let blobs=[],up=true;
+const clearAdd=()=>{$('preview').querySelectorAll('img').forEach(i=>URL.revokeObjectURL(i.src));blobs=[];$('preview').textContent='';$('addSave').hidden=true;$('files').value=''};
+$('addBtn').onclick=()=>{if(!$('prompt').value)prompt_();$('addMsg').textContent='';mineList();$('add').showModal()};
+$('addX').onclick=()=>$('add').close();
+// 画像の一部を、まわりの白いふちを落としてから 3:4（up のとき）か 4:3 の JPEG にする
+function piece(img,x,y,w,h,up){
+  const c=document.createElement('canvas'),g=c.getContext('2d',{willReadFrequently:true}),q=160,k=120;c.width=q;c.height=k;g.drawImage(img,x,y,w,h,0,0,q,k);
+  const d=g.getImageData(0,0,q,k).data,wh=(a,b)=>{const i=(b*q+a)*4;return d[i]>232&&d[i+1]>232&&d[i+2]>232};
+  const row=b=>{let n=0;for(let a=0;a<q;a++)n+=wh(a,b);return n>q*.85},col=a=>{let n=0;for(let b=0;b<k;b++)n+=wh(a,b);return n>k*.85};
+  let l=2,r=2,t=2,o=2;while(l<13&&col(l-1))l++;while(r<13&&col(q-r))r++;while(t<10&&row(t-1))t++;while(o<10&&row(k-o))o++;
+  x+=w*l/q;y+=h*t/k;w*=1-(l+r)/q;h*=1-(t+o)/k;
+  const A=up?3/4:4/3,W=w/h>A?h*A:w,H=w/h>A?h:w/A;c.width=up?900:960;c.height=up?1200:720;g.drawImage(img,x+(w-W)/2,y+(h-H)/2,W,H,0,0,c.width,c.height);
+  return new Promise((y,n)=>c.toBlob(b=>b?y(b):n(),'image/jpeg',.87));
+}
+const load=f=>new Promise((y,n)=>{const i=new Image();i.onload=()=>y(i);i.onerror=n;i.src=URL.createObjectURL(f)});
+$('files').onchange=async e=>{
+  const fs=[...e.target.files];if(!fs.length)return;clearAdd();
+  if(fs.length===2||fs.length>4)return void($('addMsg').textContent='4コマの画像を1枚か、ばらばらの画像を3〜4枚えらんでください。');
+  $('addMsg').textContent='読み込んでいます';
+  try{
+    const im=await Promise.all(fs.map(load)),out=[];up=im[0].naturalHeight>=im[0].naturalWidth; // 横長の画像だけ、横型のお題にする
+    if(im.length===1){const i=im[0],w=i.naturalWidth/2,h=i.naturalHeight/2;for(let k=0;k<4;k++)out.push(await piece(i,k%2*w,(k>>1)*h,w,h,up))}
+    else for(const i of im)out.push(await piece(i,0,0,i.naturalWidth,i.naturalHeight,up));
+    im.forEach(i=>URL.revokeObjectURL(i.src));blobs=out;
+    $('preview').replaceChildren(...out.map((b,i)=>{const t=new Image();t.src=URL.createObjectURL(b);t.alt=(i+1)+'枚目';if(up)t.className='tall';return t}));
+    $('addSave').hidden=false;$('addMsg').textContent='この順番でよければ「お題に足す」を押してください。';
+  }catch{$('addMsg').textContent='この画像は読み込めませんでした。PNGかJPEGでためしてください。'}
+};
+$('addSave').onclick=async()=>{
+  const b=$('addSave');b.disabled=true;
+  try{
+    $('addMsg').textContent='足しています';const m=await limit(addSet(blobs,up),60000);mine=[m,...mine];
+    clearAdd();$('add').close();soloOn();change(m.id,take(m.id,S.n));enter();say($('msg'),'お題を足しました。この絵でお話を作れます。');
+  }catch(e){$('addMsg').textContent=e?.name==='QuotaExceededError'?'この端末に保存できる量がいっぱいです。':'足せませんでした。プライベートブラウズでは絵を保存できないことがあります。'}
+  b.disabled=false;
+};
+function mineList(){
+  $('mineBox').hidden=!mine.length;
+  $('mine').replaceChildren(...mine.map(m=>{const d=document.createElement('div');d.className='mine';d.innerHTML=`<div class="four">${m.imgs.map(a=>draw1({a,t:m.tall})).join('')}</div><button>外す</button>`;
+    const b=d.querySelector('button');b.onclick=async()=>{if(b.textContent==='外す'){b.textContent='本当に外す';return}b.disabled=true;try{await limit(delSet(m.id));mine=mine.filter(x=>x.id!==m.id);mineList()}catch{b.disabled=false;b.textContent='外す'}};return d}));
+}
+
+/* ---- 画面の切り替えと起動 ---- */
+function go(v){
+  if(v==='talk'&&!S.talk&&!S.peek)v='title';S.view=v;
+  for(const [id,k] of [['title_','title'],['write','write'],['shelf','shelf'],['talk','talk']])$(id).hidden=k!==v;
+  document.querySelector('header').hidden=v==='title'||v==='talk';
+  for(const [b,on] of [['navWrite',v==='write'],['navShelf',v==='shelf']])on?$(b).setAttribute('aria-current','page'):$(b).removeAttribute('aria-current');
+  if(v==='title')notes();if(v==='talk')paint();scrollTo(0,0);
+}
+function notes(){ // 書きかけがあるときは、つづきから始まることを知らせる
+  const solo=S.duo?S.solo?.texts?.some(x=>x&&x.trim()):written();
+  $('soloNote').textContent=solo?'書きかけのつづき':'絵にお話をつける';$('duoNote').textContent=S.duo||S.held?'とちゅうのつづき':'同じ絵で見せ合う';
+  const n=stories.filter(s=>!(s.seat===1&&mate(s))).length;$('shelfNote').textContent=n?n+'冊':'書いたお話を読む';
+}
+$('home').onclick=()=>go('title');$('navWrite').onclick=$('toWrite').onclick=resume;$('navShelf').onclick=$('shelfBtn').onclick=()=>go('shelf');
+
+/* ---- 即興で話す：4枚を見る → 本番（絵だけを1枚ずつ）→ おしまい。何も保存しない ----
+   S.talk={set,cards,at:-1は「見る」画面・0からが本番,done:話しおわった} */
+const ARROW='<svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',DONE='<svg class="i" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>';
+const newTalk=()=>{const set=nextSet();S.talk={set,cards:take(set,S.n),at:-1,done:false};S.peek=false;go('talk')};
+const looking=()=>S.peek?{cards:S.cards,at:-1}:S.talk; // S.peek=書く前に見ているところ
+// 絵が切れずに、いちばん大きく並ぶ列の数をえらぶ
+function fitPics(box){
+  const n=box.children.length,W=box.clientWidth,H=box.clientHeight,g=10;if(!n||!W)return;const q=tall(looking().cards[0])?3/4:4/3;let best=[0,1];
+  for(const c of n===4?[1,2,4]:[1,2,3].slice(0,n)){const k=Math.ceil(n/c),w=Math.min((W-g*(c-1))/c,(H-g*(k-1))/k*q);if(w>best[0])best=[w,c]}
+  box.style.gridTemplateColumns=`repeat(${best[1]},${Math.floor(best[0])}px)`;for(const f of box.children)f.style.aspectRatio=q;
+  const k=Math.ceil(n/best[1]);box.parentNode.style.setProperty('--up',Math.max(0,(H-k*Math.floor(best[0])/q-g*(k-1))/2)+'px');
+}
+const picsRO=new ResizeObserver(a=>a.forEach(e=>fitPics(e.target)));picsRO.observe($('lookPics'));picsRO.observe($('livePic'));picsRO.observe($('zoomPic'));
+function paint(){
+  const t=looking(),n=t.cards.length,on=t.at>=0;$('look').hidden=on;$('live').hidden=!on;
+  if(!on){
+    $('lookT').textContent=t.done?'おしまい':`まず、${n}枚を見よう`;$('lookGo').textContent=t.done?'もう一度':S.peek?'書く':'本番へ';$('lookNew').hidden=$('counts').hidden=S.peek&&S.duo?.turn===1;$('countN').textContent=S.n+'枚';$('counts').setAttribute('aria-label',`いま${S.n}枚。押すと${7-S.n}枚にする`); // 2人目は同じお題で書く
+    $('lookPics').innerHTML=t.cards.map((c,i)=>`<figure role="button" tabindex="0" aria-label="${i+1}枚目を大きくする">${draw1(c)}<i>${i+1}</i></figure>`).join('');fitPics($('lookPics'));return;
+  }
+  const p=draw1(t.cards[t.at]),last=t.at===n-1;
+  $('livePic').innerHTML=`<figure>${p}</figure>`;$('liveBack').innerHTML=p;fitPics($('livePic'));
+  $('dots').innerHTML=t.cards.map((_,i)=>`<b${i===t.at?' class="on"':''}></b>`).join('');$('dots').setAttribute('aria-label',`${n}枚中 ${t.at+1}枚目`);
+  $('livePrev').disabled=t.at===0;$('liveNext').innerHTML=last?DONE:ARROW;$('liveNext').setAttribute('aria-label',last?'おわる':'次の絵');
+}
+// 見る画面の絵を押すと大きくする。どこかを押すと閉じ、左右になぞるととなりの絵
+let zoomAt=0;
+const zoom=i=>{const a=looking().cards;if(i<0||i>=a.length)return;zoomAt=i;$('zoomPic').innerHTML=`<figure>${draw1(a[i])}</figure>`;if(!$('zoom').open)$('zoom').showModal();fitPics($('zoomPic'))};
+const pickPic=e=>{const f=e.target.closest('figure');if(f)zoom([...f.parentNode.children].indexOf(f))};
+$('lookPics').onclick=pickPic;$('lookPics').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pickPic(e)}};
+$('zoom').onclick=()=>$('zoom').close();$('zoom').onkeydown=e=>{if(e.key==='ArrowRight')zoom(zoomAt+1);if(e.key==='ArrowLeft')zoom(zoomAt-1)};swipe($('zoomPic'),d=>zoom(zoomAt+d));
+const talkStep=d=>{const t=S.talk;if(t.at+d<0)return;t.at+=d;if(t.at>=t.cards.length){t.at=-1;t.done=true}paint()};
+$('talkBtn').onclick=newTalk;
+$('lookNew').onclick=()=>{if(!S.peek)return newTalk();const back=S.prev,id=nextSet();change(id,take(id,S.n));S.prev=back;cards();paint()};$('lookX').onclick=()=>go('title');
+$('lookGo').onclick=()=>{if(S.peek){S.seen=seenKey();return enter()}S.talk.at=0;paint();$('liveNext').focus({preventScroll:true})};$('liveX').onclick=()=>{S.talk.at=-1;paint()};
+$('livePrev').onclick=()=>talkStep(-1);$('liveNext').onclick=()=>talkStep(1);swipe($('livePic'),talkStep);
+$('live').onclick=e=>{if(!e.composedPath().some(x=>x.tagName==='BUTTON'))talkStep(e.clientX<innerWidth/2?-1:1)}; // 左半分は前へ、右半分は次へ。最後の右は「おしまい」
+addEventListener('keydown',e=>{if(S.view!=='talk'||looking().at<0)return;if(e.key==='ArrowRight')talkStep(1);if(e.key==='ArrowLeft')talkStep(-1)});
+function start(d){
+  const v=d&&ok(d.cards)?d:ls.get(KEY),use=v&&ok(v.cards)&&(v.text||v.set); // 書きかけがあれば、その絵のまま続ける
+  if(use)S={...S,...v};else{S.set=nextSet();S.cards=take(S.set,S.n)}
+  if(!S.texts?.length&&S.text)S.texts=[String(S.text)];delete S.text; // 前の版の書きかけは1枚目に入れる
+  S.title=String(S.title||'');S.author=String(S.author??ls.get('ekara-author')??'');S.texts=S.cards.map((_,i)=>String(S.texts?.[i]||''));S.page=+S.page||0;if(![3,4].includes(S.n))S.n=4;
+  if(S.cards.length<3&&!written()&&!S.duo){S.set=nextSet();S.cards=take(S.set,S.n);S.texts=S.cards.map(()=>'');S.page=0} // 1〜2枚をえらべた版の、まだ書いていないお題
+ 
+  if(!S.duo||!Array.isArray(S.duo.names))S.duo=null;
+  cards();shelf();
+  const v0=d?.view;v0==='write'?resume():go(['shelf','talk'].includes(v0)?v0:'title'); // 開いたときは、いつもタイトルから
+  if(S.edit){const e=S.edit;boot.then(()=>{const t=setInterval(()=>{const s=stories.find(x=>x.id===e.id);if(s){clearInterval(t);read(s);edit(e)}},200);setTimeout(clearInterval,10000,t)})}
+}
+limit(boot,3000).catch(()=>{}).then(()=>start()); // 足した絵を読んでから始める
+}
+</script>
+</body></html>
+
+</body></html>

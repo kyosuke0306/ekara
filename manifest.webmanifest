@@ -1,0 +1,15 @@
+{
+ "name": "絵からはじまる物語",
+ "short_name": "絵から物語",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#6bb8f0",
+ "icons": [
+  {
+   "src": "icon.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
