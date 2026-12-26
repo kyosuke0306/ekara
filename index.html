@@ -263,7 +263,7 @@ html:has(#reader[open]){overflow:hidden}
 #rWho button{flex:1;min-height:40px;padding:2px 10px;background:none;overflow:hidden;white-space:nowrap}#rWho button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 #reader:has(#rMsg:not([hidden])) #rWho{display:none}
 /* さいごのページ：「おしまい」と、もう一度のボタン */
-#reader.fin #rBody h2{margin-bottom:0}#rAgain{margin:30px auto auto;min-height:64px;border-radius:32px;padding-inline:44px;font-size:21px}
+#reader.fin #rBody h2{margin-bottom:0}#rAgain{margin:30px auto 0;min-height:64px;border-radius:32px;padding-inline:44px;font-size:21px}#rShare,#rMine{margin:14px auto auto;min-height:60px;border-radius:30px;padding-inline:32px;font-size:19px}
 /* 表紙：題名だけ */
 #reader.cover{background:var(--bg)}#reader.cover #rNav{justify-content:center}#reader.cover #rNav button{max-width:200px}
 #reader.cover[open]{grid-template:"b" minmax(0,1fr) "m" auto "a" auto "n" auto/minmax(0,1fr)}
@@ -274,12 +274,12 @@ html:has(#reader[open]){overflow:hidden}
 #rMsg{margin:0;padding:0 20px 6px;font-weight:700}
 </style>
 <dialog id="reader" aria-label="物語を読む"><div id="rBack" aria-hidden="true"></div><div id="rPics"></div>
- <div id="rBody"><h2 id="rTitle"></h2><p id="rAuthor" hidden></p><button id="rAgain" class="go" hidden>もう一度</button><p id="rText"></p></div>
+ <div id="rBody"><h2 id="rTitle"></h2><p id="rAuthor" hidden></p><button id="rAgain" class="go" hidden>もう一度</button><button id="rShare" hidden><svg class="i" viewBox="0 0 24 24"><path d="M12 15V3M7.500 7.500L12 3l4.500 4.500M6 11H4v10h16V11h-2"/></svg>共有する</button><button id="rMine" hidden>この絵で自分も書く</button><p id="rText"></p></div>
  <div id="rEdit" class="sheet" hidden><input id="eTitle" aria-label="題名" placeholder="題名" maxlength="80" autocomplete="off"><input id="eAuthor" aria-label="作者" placeholder="作者" maxlength="40" autocomplete="off"><textarea id="eText" aria-label="この絵のお話" placeholder="この絵のお話"></textarea></div>
  <div id="rWho" role="group" aria-label="だれのお話を読むか" hidden><button data-k="0"></button><button data-k="1"></button></div>
  <div id="rNav"><button id="rMenu" class="ic" aria-label="書き直す・コピー・削除" aria-expanded="false" aria-controls="rActs"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="4"/></svg></button><button id="rPrev">前へ</button><span id="rNo"></span><button id="rNext" class="go">次へ</button><button id="rX" class="ic" aria-label="閉じる"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
  <p id="rMsg" role="status"></p>
- <div class="acts" id="rActs"><button id="edit">書き直す</button><button id="copy">コピー</button><button id="del">削除</button></div>
+ <div class="acts" id="rActs"><button id="share">共有</button><button id="edit">書き直す</button><button id="copy">コピー</button><button id="del">削除</button></div>
  <div class="acts" id="eActs" hidden><button id="eCancel">やめる</button><button id="eSave" class="go end">保存する</button></div>
  <div class="acts" id="dActs" hidden><button id="dNo">残しておく</button><button id="dYes" class="go end">削除する</button></div>
 </dialog>
@@ -316,6 +316,18 @@ html:has(#reader[open]){overflow:hidden}
  <ol><li>同じ絵を見て、1人ずつお話を書く</li><li>書いたら、もう1人に渡す</li><li>ふたりとも書きおわったら、見せ合う</li></ol>
  <input id="nameIn" maxlength="8" autocomplete="off" enterkeyhint="done" aria-labelledby="duoT" placeholder="ここに名前">
  <button id="duoGo" class="go"></button><button id="duoX" class="bare"></button></section></dialog>
+<style>
+#send{inset:0;margin:0;width:100%;max-width:none;height:100dvh;max-height:none;border-radius:0;background:var(--bg);padding:20px;overflow:hidden}
+#send[open]{display:grid;align-content:center;justify-items:center}
+#send section{width:min(100%,420px);display:grid;gap:14px;justify-items:center;text-align:center}#send h2{font-size:clamp(26px,7vmin,40px)}
+#sendPic{height:34dvh;width:auto;max-width:100%;object-fit:contain;border-radius:12px}
+#send section>button{width:100%;min-height:60px;border-radius:30px;font-size:19px}#send section>button.bare{min-height:48px;font-size:16px;width:auto}
+#send p{margin:0;font-size:14px;line-height:1.6;text-wrap:balance;word-break:auto-phrase}#sendMsg{font-weight:700;min-height:1.6em}
+</style>
+<dialog id="send" aria-labelledby="sendT"><section><h2 id="sendT">お話を共有する</h2><img id="sendPic" alt="共有する画像の見本" hidden>
+ <button id="sendLink" class="go"><svg class="i" viewBox="0 0 24 24"><path d="M10 14a4.500 4.500 0 0 0 6.400 0l3.200-3.200a4.500 4.500 0 0 0-6.400-6.400L12 5.600M14 10a4.500 4.500 0 0 0-6.400 0l-3.200 3.200a4.500 4.500 0 0 0 6.400 6.400L12 18.400"/></svg>リンクで送る</button>
+ <button id="sendImg"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.500 9h.01"/></svg>画像で送る</button>
+ <p id="sendMsg" role="status"></p><p id="sendNote"></p><button id="sendX" class="bare">閉じる</button></section></dialog>
 <dialog id="pass" aria-labelledby="passT"><svg viewBox="0 0 200 130" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><rect x="72" y="14" width="56" height="92" rx="10"/><path d="M84 34h32M84 50h32M84 66h20M12 84c18-4 34-4 60 0M188 60c-18 4-34 4-60 0"/><path d="M146 92h34m-12-12 12 12-12 12"/></g></svg>
  <h2 id="passT"></h2><p id="passP"></p><button id="passGo"></button></dialog>
 
@@ -442,7 +454,8 @@ $('typed').onclick=()=>document.activeElement?.blur();
 /* ---- 保存先：お話は localStorage、足した絵は IndexedDB。どちらもこの端末のブラウザだけ ---- */
 const local={where:'この端末のブラウザ',async put(s){const a=(ls.get(LOCAL)||[]).filter(x=>x.id!==s.id);if(!ls.set(LOCAL,[s,...a]))throw 0;stories=[s,...a];shelf()},async del(id){const a=(ls.get(LOCAL)||[]).filter(x=>x.id!==id);if(!ls.set(LOCAL,a))throw 0;stories=a;shelf()}};
 const clean=s=>({id:s.id,title:String(s.title||''),author:String(s.author||''),text:String(s.text||''),cards:ok(s.cards)?s.cards:[],texts:Array.isArray(s.texts)?s.texts.map(x=>String(x||'')):null,at:+s.at||0,ed:+s.ed||0,pair:String(s.pair||''),seat:+s.seat?1:0});
-const mate=s=>s&&s.pair?stories.find(x=>x.pair===s.pair&&x.seat!==s.seat):null, penName=s=>s.author||(s.seat+1)+'人目'; // ふたりで書いたときの、相手のお話
+let guests=[]; // 共有リンクで届いたお話。本棚には入れない
+const mate=s=>s&&s.pair?(s.guest?guests:stories).find(x=>x.pair===s.pair&&x.seat!==s.seat):null, penName=s=>s.author||(s.seat+1)+'人目'; // ふたりで書いたときの、相手のお話
 const store=local;
 const idb=new Promise((y,n)=>{const r=indexedDB.open('ekara',1);r.onupgradeneeded=()=>{r.result.createObjectStore('img');r.result.createObjectStore('sets',{keyPath:'id'})};r.onsuccess=()=>y(r.result);r.onerror=()=>n(r.error)});idb.catch(()=>{});
 const tx=async f=>{const d=await idb;return new Promise((y,n)=>{const t=d.transaction(['img','sets'],'readwrite');f(t.objectStore('img'),t.objectStore('sets'));t.oncomplete=()=>y();t.onerror=t.onabort=()=>n(t.error)})};
@@ -554,12 +567,12 @@ function shelf(){
 $('find').oninput=shelf;
 
 const menu=on=>{$('rActs').hidden=!on;$('rMenu').setAttribute('aria-expanded',on)};
-const mode=m=>{menu(false);$('rMenu').hidden=$('rX').hidden=m!=='';$('rNav').hidden=m==='del';$('reader').classList.toggle('editing',m==='edit');$('eActs').hidden=$('rEdit').hidden=m!=='edit';$('rBody').hidden=m==='edit';$('dActs').hidden=m!=='del';say($('rMsg'),m==='del'?(mate(open)?`${penName(open)}のお話だけを削除しますか？ 元には戻せません。`:'この物語を削除しますか？ 元には戻せません。'):'')};
+const mode=m=>{menu(false);$('rX').hidden=m!=='';$('rMenu').hidden=m!==''||!!open?.guest;$('rNav').hidden=m==='del';$('reader').classList.toggle('editing',m==='edit');$('eActs').hidden=$('rEdit').hidden=m!=='edit';$('rBody').hidden=m==='edit';$('dActs').hidden=m!=='del';say($('rMsg'),m==='del'?(mate(open)?`${penName(open)}のお話だけを削除しますか？ 元には戻せません。`:'この物語を削除しますか？ 元には戻せません。'):'')};
 // 前の版の物語は、お話が1枚ずつに分かれていない（texts がない）。どの絵にも全文をそえる
 // 読む画面のページ。-1 が表紙（題名だけ）、0 からが絵とお話、絵の数と同じ番号が「おしまい」
 function leaf(i){
   const s=open,n=Math.max(1,s.cards.length),e=S.edit;const fin=i===n&&!e;rPage=fin?n:i<0||i>=n?-1:i;const top=rPage<0||fin;
-  $('rTitle').textContent=fin?'おしまい':name(s);$('rAgain').hidden=!fin;$('reader').classList.toggle('fin',fin);
+  $('rTitle').textContent=fin?'おしまい':name(s);$('rAgain').hidden=!fin;$('rShare').hidden=!fin||!!s.guest;$('rMine').hidden=!fin||!s.guest;$('reader').classList.toggle('fin',fin);
   $('reader').classList.toggle('cover',top);$('rPics').hidden=$('rText').hidden=$('eText').hidden=top;$('rTitle').hidden=$('eTitle').hidden=$('eAuthor').hidden=!top;$('rAuthor').textContent=s.author?'作者　'+s.author:'';$('rAuthor').hidden=!top||fin||!s.author||!!e;
   const m=mate(s);$('rWho').hidden=!m||!!e||fin;if(m)for(const b of $('rWho').children){const x=+b.dataset.k===s.seat?s:m;b.textContent=penName(x);b.setAttribute('aria-pressed',x===s)}
   const pic=top?'':pics(s.cards.slice(rPage,rPage+1));$('rPics').innerHTML=pic;$('rBack').innerHTML=pic+pic; // 背景は地面用と空用の2枚
@@ -624,6 +637,81 @@ $('rAgain').onclick=()=>read(open.seat===1&&mate(open)||open); // ふたりの�
 $('rX').onclick=()=>$('reader').close();
 $('reader').oncancel=e=>{if(S.edit)e.preventDefault()}; // 書き直し中に誤って閉じない
 
+
+/* ---- 共有 ----
+   リンク：お話を縮めて URL の # のうしろに入れる。# のうしろはサーバーに送られない。
+   形は「#s=」＋種類（1=圧縮あり、0=なし）＋base64url＋終わりの印 e。印がなければ途中で切れたリンク
+   中身は {c:[絵の名前],s:[{t:題名,a:作者,x:[お話]}]}。ふたりのお話は s が2つ */
+const LINK_MAX=24000,b64=u=>{let r='';for(const x of u)r+=String.fromCharCode(x);return btoa(r).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const unb64=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const both=s=>{const m=mate(s);return m?[s,m].sort((a,b)=>a.seat-b.seat):[s]}, textOf=(s,i)=>s.texts?s.texts[i]||'':i?'':s.text;
+async function linkOf(s){
+  if(!s.cards.length||s.cards.some(c=>!Object.hasOwn(PICS,c.p)))return ''; // 自分で足した絵はこの端末にしかない
+  let u=new TextEncoder().encode(JSON.stringify({c:s.cards.map(c=>c.p),s:both(s).map(x=>({t:x.title,a:x.author,x:s.cards.map((_,i)=>textOf(x,i))}))})),k='0';
+  if(window.CompressionStream){u=new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());k='1'}
+  const h=k+b64(u)+'e';return h.length>LINK_MAX?'':location.origin+location.pathname+'#s='+h;
+}
+async function fromLink(h){ // 人が作った文字列なので、決まった形のものだけ通す
+  if(h.length>LINK_MAX||!/^[01][\w-]+e$/.test(h))throw 0;
+  let u=unb64(h.slice(1,-1));
+  if(h[0]==='1'){const r=new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(),a=[];let n=0;
+    for(;;){const {done,value}=await r.read();if(done)break;n+=value.length;if(n>400000){r.cancel();throw 0}a.push(value)}u=new Uint8Array(await new Blob(a).arrayBuffer())}
+  const d=JSON.parse(new TextDecoder().decode(u));
+  if(!Array.isArray(d.c)||d.c.length<1||d.c.length>4||!d.c.every(p=>typeof p==='string'&&Object.hasOwn(PICS,p))||!Array.isArray(d.s)||d.s.length<1||d.s.length>2)throw 0;
+  return d.s.map((x,k)=>{const texts=d.c.map((_,i)=>String(x?.x?.[i]||''));
+    return {...clean({id:'guest'+k,title:String(x?.t||'').slice(0,80),author:String(x?.a||'').slice(0,40),texts,text:joined(texts),cards:d.c.map(p=>({p})),pair:d.s.length>1?'guest':'',seat:k}),guest:true}});
+}
+async function openLink(){
+  const m=/^#s=(.*)$/.exec(location.hash);if(!m)return;
+  history.replaceState(null,'',location.pathname+location.search);
+  try{guests=await fromLink(m[1]);document.querySelectorAll('dialog[open]').forEach(d=>d.close());read(guests[0])}
+  catch{pass('お話を開けませんでした','リンクが途中で切れているかもしれません。送った人に、もう一度送ってもらってください。','タイトルへ',()=>go('title'))}
+}
+addEventListener('hashchange',openLink);
+$('rMine').onclick=()=>{ // 届いたお話と同じ絵で、自分のお話を書く
+  const cs=open.cards.map(c=>({p:c.p}));$('reader').close();soloOn();
+  if(!same(S.cards,cs))change(cs[0].p.replace(/\d$/,''),cs); // 書きかけは「前のお題に戻す」で戻せる
+  S.n=cs.length===3?3:4;cards();S.seen=seenKey();enter();
+};
+// 画像：題名、絵とお話をたてに並べた1枚
+async function pictureOf(s){
+  const two=both(s),F='"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif',W=1080,M=48,c=document.createElement('canvas'),g=c.getContext('2d');
+  const all=two.map(x=>name(x)+x.author+x.text+penName(x)).join('')+'作者絵からはじまる物語';
+  await Promise.race([Promise.all([500,700,900].map(w=>document.fonts.load(`${w} 32px "Zen Maru Gothic"`,all))),new Promise(r=>setTimeout(r,4000))]).catch(()=>{});
+  const im=await Promise.all(s.cards.map(k=>new Promise((y,n)=>{const i=new Image();i.onload=()=>y(i);i.onerror=n;i.src=isA(k)?urls[k.a]||'':`img/${k.p}.webp`})));
+  const wrap=(t,w,f)=>{g.font=f;const out=[];for(const p of t.split('\n')){let l='';for(const ch of p){if(l&&g.measureText(l+ch).width>w&&!'、。，．！？」』）ー…'.includes(ch)){const k=l.length>1&&/[「『（]$/.test(l)?l.slice(-1):'';out.push(k?l.slice(0,-1):l);l=k}l+=ch}out.push(l)}return out};
+  const body='500 32px '+F,small='700 26px '+F,big='900 60px '+F,LH=52,up=tall(s.cards[0]),pw=up?390:480,ph=up?520:360,tw=W-M*2-pw-32*3;
+  const heads=two.map(x=>wrap(name(x),W-M*2,big)),rows=s.cards.map((_,i)=>two.map(x=>wrap(textOf(x,i),tw,body)));
+  const textH=r=>r.reduce((h,l)=>h+l.length*LH+(two.length>1?44:0),0)+(r.length-1)*20,rowH=rows.map(r=>Math.max(ph,textH(r)+24)+64);
+  const headH=heads.reduce((h,l)=>h+l.length*78+50,0)+M,H=headH+rowH.reduce((a,b)=>a+b+24,0)+84,z=Math.min(1,Math.sqrt(15e6/(W*H)),16000/H);
+  c.width=Math.round(W*z);c.height=Math.round(H*z);g.scale(z,z);g.textBaseline='middle';
+  g.fillStyle='#ffd54a';g.fillRect(0,0,W,H);let y=M;g.textAlign='center';
+  two.forEach((x,k)=>{g.fillStyle='#272040';g.font=big;for(const l of heads[k]){g.fillText(l,W/2,y+39);y+=78}g.font=small;if(x.author)g.fillText('作者　'+x.author,W/2,y+14);y+=50});
+  g.textAlign='left';y=headH;
+  rows.forEach((r,i)=>{const h=rowH[i];g.fillStyle='#fff';g.beginPath();g.roundRect?g.roundRect(M,y,W-M*2,h,32):g.rect(M,y,W-M*2,h);g.fill();
+    const q=im[i],a=pw/ph,b=q.naturalWidth/q.naturalHeight,sw=b>a?q.naturalHeight*a:q.naturalWidth,sh=b>a?q.naturalHeight:q.naturalWidth/a;
+    g.save();g.beginPath();g.roundRect?g.roundRect(M+32,y+32,pw,ph,20):g.rect(M+32,y+32,pw,ph);g.clip();g.drawImage(q,(q.naturalWidth-sw)/2,(q.naturalHeight-sh)/2,sw,sh,M+32,y+32,pw,ph);g.restore();
+    let ty=y+(h-textH(r))/2;r.forEach((ls,k)=>{if(two.length>1){g.fillStyle='#d63a2b';g.font=small;g.fillText(penName(two[k]),M+pw+64,ty+20);ty+=44}g.fillStyle='#272040';g.font=body;for(const l of ls){g.fillText(l,M+pw+64,ty+LH/2);ty+=LH}ty+=20});
+    y+=h+24});
+  g.textAlign='center';g.fillStyle='#272040';g.font=small;g.fillText('絵からはじまる物語　'+(location.host+location.pathname).replace(/\/(index\.html)?$/,''),W/2,H-50);
+  return new Promise((ok,n)=>c.toBlob(b=>b?ok(b):n(),'image/jpeg',.9));
+}
+let out={};
+function send(){ // 押したらすぐ送れるように、開いたときに両方を用意しておく
+  const s=open,me=out={s};menu(false);$('sendMsg').textContent='用意しています';$('sendLink').hidden=false;$('sendLink').disabled=$('sendImg').disabled=true;$('sendPic').hidden=true;$('sendNote').textContent='';$('send').showModal();
+  const l=linkOf(s).catch(()=>'').then(u=>{if(me!==out)return;me.url=u;$('sendLink').hidden=!u;$('sendLink').disabled=false;
+    $('sendNote').textContent=u?'リンクを受け取った人は、だれでも読めます。あとから取り消すことはできません。':s.cards.some(isA)?'自分で足した絵のお話は、画像で送れます。':'このお話は長いので、画像で送ってください。'});
+  const p=pictureOf(s).then(b=>{if(me!==out)return;me.file=new File([b],'ohanashi.jpg',{type:'image/jpeg'});URL.revokeObjectURL($('sendPic').src);$('sendPic').src=URL.createObjectURL(b);$('sendPic').hidden=false;$('sendImg').disabled=false},()=>{me.bad=1});
+  Promise.all([l,p]).then(()=>{if(me===out)$('sendMsg').textContent=me.bad?'画像を作れませんでした。':''});
+}
+$('share').onclick=$('rShare').onclick=send;$('sendX').onclick=()=>$('send').close();
+const phone=()=>!!navigator.share&&matchMedia('(pointer:coarse)').matches;
+$('sendLink').onclick=async()=>{const {s,url}=out;
+  if(phone())try{await navigator.share({title:name(s),text:`「${name(s)}」 絵からはじまる物語`,url});return}catch(e){if(e?.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(url);$('sendMsg').textContent='リンクをコピーしました。'}catch{$('sendMsg').textContent='リンクをコピーできませんでした。'}};
+$('sendImg').onclick=async()=>{const {file}=out;
+  if(phone()&&navigator.canShare?.({files:[file]}))try{await navigator.share({files:[file]});return}catch(e){if(e?.name==='AbortError')return}
+  const a=document.createElement('a');a.href=$('sendPic').src;a.download=file.name;a.click();$('sendMsg').textContent='画像を保存しました。'};
 
 /* ---- お題を足す ---- */
 // 絵を作る指示文。登場人物と場面は画像生成にまかせ、4コマのうち1コマにだけ、さりげない謎を入れてもらう（即興で話す遊び向け）
@@ -779,7 +867,7 @@ function start(d){
   const v0=d?.view;v0==='write'?resume():go(['shelf','talk'].includes(v0)?v0:'title'); // 開いたときは、いつもタイトルから
   if(S.edit){const e=S.edit;boot.then(()=>{const t=setInterval(()=>{const s=stories.find(x=>x.id===e.id);if(s){clearInterval(t);read(s);edit(e)}},200);setTimeout(clearInterval,10000,t)})}
 }
-limit(boot,3000).catch(()=>{}).then(()=>start()); // 足した絵を読んでから始める
+limit(boot,3000).catch(()=>{}).then(()=>{start();openLink()}); // 足した絵を読んでから始める
 }
 </script>
 </body></html>
